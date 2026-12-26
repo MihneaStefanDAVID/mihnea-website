@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261226-research2" />
-    <script src="teaching-library.js?v=20261226-research2" defer></script>
-    <script src="script.js?v=20261226-research2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261226-depth" />
+    <script src="teaching-library.js?v=20261226-depth" defer></script>
+    <script src="script.js?v=20261226-depth" defer></script>
   </head>
   <body>
     <header class="menu-bar">
@@ -383,8 +383,15 @@
                   <p class="desk-caption">One round, in a game where the score is simply the number of ones. The algorithm draws two guesses and moves towards the winner wherever they differ. Look at the last position: a one is better there, but the winner had a zero, so the algorithm learns the wrong lesson. Over many rounds, such mistakes have to be outweighed by real progress.</p>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>03</span><small>THE SAME IN SYMBOLS</small></div>
+                <div class="deep">
+                  <h4>Four lines describe the whole algorithm.</h4><p class="deep-intro">Each formula is what a mathematician writes. The sentence beside it says the same thing in words.</p>
+                  <div class="math-rows"><div><p class="mx"><var>p</var> = (<var>p</var><sub>1</sub>, …, <var>p</var><sub><var>n</var></sub>), &nbsp; <var>p</var><sub><var>i</var></sub> = ½</p><p><strong>Begin undecided.</strong> There are <var>n</var> yes-or-no decisions. Each has its own probability, and all of them start in the middle.</p></div><div><p class="mx"><var>X</var><sub><var>i</var></sub>, <var>Y</var><sub><var>i</var></sub> ~ Bernoulli(<var>p</var><sub><var>i</var></sub>)</p><p><strong>Make two guesses.</strong> For each position, toss a coin that lands on 1 with the current probability. Doing this twice gives two complete candidates.</p></div><div><p class="mx">if <var>f</var>(<var>Y</var>) &gt; <var>f</var>(<var>X</var>), swap <var>X</var> and <var>Y</var></p><p><strong>Find the winner.</strong> The function <var>f</var> is the score. We may ask for its value, but not look inside. From here on, <var>X</var> is the better guess.</p></div><div><p class="mx"><var>p</var><sub><var>i</var></sub> ← <var>p</var><sub><var>i</var></sub> + (<var>X</var><sub><var>i</var></sub> − <var>Y</var><sub><var>i</var></sub>) / <var>K</var></p><p><strong>Learn a little.</strong> If the guesses agree, nothing changes. If they differ, the probability moves by 1/<var>K</var> towards the winner and stays within its allowed range. A large <var>K</var> is cautious, a small <var>K</var> is bold.</p></div></div>
+                </div>
+              </section>
               <section class="desk-section desk-view">
-                <div class="case-section-label"><span>03</span><small>TRY IT YOURSELF</small></div>
+                <div class="case-section-label"><span>04</span><small>TRY IT YOURSELF</small></div>
                 <div>
                   <div class="cga-demo" id="cga-demo">
                     <div class="cga-controls">
@@ -397,29 +404,45 @@
                   <p class="desk-caption">Each bar is the algorithm's belief that one bit should be 1. In every step it makes two guesses, keeps the better one as evidence and shifts its beliefs slightly. Cautious learning is steady but slow. Bold learning moves quickly, but luck can push it the wrong way. This is a textbook example on the simplest test problem, not one of the new results.</p>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>05</span><small>SIGNAL AND NOISE</small></div>
+                <div class="deep">
+                  <h4>How much does one comparison teach?</h4><p class="deep-intro">The algorithm learns from every comparison, but a comparison judges the whole candidate and not its individual parts. In the simplest case we can calculate how weak the message is. This is a well-known example, not one of the new results.</p>
+                  <div class="math-rows"><div><p class="mx"><var>f</var>(<var>x</var>) = <var>x</var><sub>1</sub> + <var>x</var><sub>2</sub> + … + <var>x</var><sub><var>n</var></sub></p><p><strong>Take the simplest score.</strong> Count the ones. Every position matters equally, and the best solution is all ones.</p></div><div><p class="mx">Pr[right direction] ≈ ½ + 1/√(π<var>n</var>)</p><p><strong>Look at one position.</strong> At the start, suppose that the two guesses differ there. How often does the winner have the correct value? Only slightly more often than half the time, because all the other positions also influence who wins.</p></div><div><p class="mx"><var>n</var> = 100: &nbsp; about 56% right, 44% wrong</p><p><strong>Put in a number.</strong> With a hundred decisions, almost every second lesson is wrong. With a thousand, the advantage shrinks to about 52% against 48%.</p></div><div><p class="mx">without any signal: &nbsp; Var[Δ<var>p</var><sub><var>i</var></sub>] = 2<var>p</var><sub><var>i</var></sub>(1 − <var>p</var><sub><var>i</var></sub>) / <var>K</var>²</p><p><strong>Now remove the signal.</strong> A position that has no influence on the result still moves. On average it goes nowhere, but its random steps add up. After roughly <var>K</var>² rounds it may have wandered far from the middle. This is genetic drift.</p></div></div>
+                </div>
+              </section>
               <section class="desk-section">
-                <div class="case-section-label"><span>04</span><small>WHAT WE WANT TO SHOW</small></div>
+                <div class="case-section-label"><span>06</span><small>WHAT WE WANT TO SHOW</small></div>
                 <div class="cga-explain">
                   <h4>Four questions behind the proofs.</h4>
                   <p>The central choice is how strongly the algorithm reacts to each comparison. React too little, and learning takes very long. React too much, and a few unlucky rounds can erase what it has learned. We want to replace intuition about this balance with precise statements.</p>
+                  <p>To do so, we count rounds. Let <var>T</var> be the first round in which the best solution appears. Because the algorithm is random, <var>T</var> is random too, so a useful answer has the form Pr[<var>T</var> ≤ <var>B</var>(<var>n</var>)] → 1: as the problem grows, the time stays below a known bound <var>B</var>(<var>n</var>) almost certainly.</p>
                   <div class="desk-grid cga-questions">
-                  <article><b>01</b><h4>How long, at worst?</h4><p>Some problems are harder than others. Can we give one guarantee that covers a whole family of them, including the most difficult?</p></article>
-                  <article><b>02</b><h4>Does boldness pay off?</h4><p>Large steps could save a lot of time. When is that advantage real, and when does randomness take over?</p></article>
-                  <article><b>03</b><h4>How much do settings decide?</h4><p>The same algorithm can be configured in many ways. Which choices are harmless details, and which ones deserve real care?</p></article>
-                  <article><b>04</b><h4>What can never be beaten?</h4><p>Is there a minimum amount of time that no clever configuration can avoid?</p></article>
+                  <article><b>01</b><h4>How long, at worst?</h4><p class="mx">max<sub><var>f</var> ∈ 𝓕</sub> <var>T</var>(<var>f</var>) ≤ ?</p><p>Some problems are harder than others. Can we give one guarantee that covers a whole family of them, including the most difficult?</p></article>
+                  <article><b>02</b><h4>Does boldness pay off?</h4><p class="mx">smaller <var>K</var> ⇒ smaller <var>T</var> ?</p><p>Large steps could save a lot of time. When is that advantage real, and when does randomness take over?</p></article>
+                  <article><b>03</b><h4>How much do settings decide?</h4><p class="mx"><var>T</var>(setting A) &nbsp;vs.&nbsp; <var>T</var>(setting B)</p><p>The same algorithm can be configured in many ways. Which choices are harmless details, and which ones deserve real care?</p></article>
+                  <article><b>04</b><h4>What can never be beaten?</h4><p class="mx">min<sub>settings</sub> <var>T</var> ≥ ?</p><p>Is there a minimum amount of time that no clever configuration can avoid?</p></article>
                   </div>
                 </div>
               </section>
               <section class="desk-section">
-                <div class="case-section-label"><span>05</span><small>WHY IT IS HARD</small></div>
+                <div class="case-section-label"><span>07</span><small>WHY IT IS HARD</small></div>
                 <div class="desk-grid">
                   <article><b>01</b><h4>Everything is random</h4><p>The algorithm changes its own probabilities as it runs, so every step alters the odds of all the steps after it.</p></article>
                   <article><b>02</b><h4>Signal hides in noise</h4><p>A better guess can still be wrong in many places. Real progress and pure luck can look the same for a long time.</p></article>
                   <article><b>03</b><h4>Every size at once</h4><p>A simulation covers one case. A theorem has to keep holding as the problem grows without limit.</p></article>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>08</span><small>A TOOL OF THE TRADE</small></div>
+                <div class="deep">
+                  <h4>Turning chaos into one number.</h4><p class="deep-intro">How can anything be proved about a process that is different every time? One classical idea is to stop following every detail.</p>
+                  <div class="math-rows"><div><p class="mx">Φ(<var>p</var>) ≥ 0, &nbsp; Φ = 0 at the goal</p><p><strong>Measure the distance.</strong> A state consists of many probabilities. We look for a single number that says how far they are, together, from where they should be.</p></div><div><p class="mx">E[Φ<sub><var>t</var></sub> − Φ<sub><var>t</var>+1</sub> | past] ≥ δ</p><p><strong>Show average progress.</strong> Individual rounds may go backwards. It is enough that, on average, every round reduces the distance by at least δ.</p></div><div><p class="mx">⇒ &nbsp; E[<var>T</var>] ≤ Φ<sub>0</sub> / δ</p><p><strong>Conclude.</strong> If ten kilometres remain and we cover at least one per hour on average, the expected journey is at most ten hours. For random processes this needs a proof, and it has one: the additive drift theorem.</p></div></div>
+                  <p class="cga-bridge"><strong>Where the work lies.</strong> The theorem is classical. The difficulty is to find a distance for which the middle line is true, even when single probabilities jump, get stuck or move in the wrong direction.</p>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>06</span><small>WHERE IT CAN BE USED</small></div>
+                <div class="case-section-label"><span>09</span><small>WHERE IT CAN BE USED</small></div>
                 <div class="cga-explain">
                   <h4>Whenever trying is easier than solving.</h4>
                   <p>The idea fits any problem in which a solution can be described by a series of choices and then tested, even if nobody can write down a formula for the best one.</p>
@@ -435,7 +458,7 @@
                 </div>
               </section>
               <section class="desk-section desk-hood">
-                <div class="case-section-label"><span>07</span><small>WHY IT MATTERS</small></div>
+                <div class="case-section-label"><span>10</span><small>WHY IT MATTERS</small></div>
                 <div>
                   <h4>From “it seems to work” to knowing why.</h4>
                   <div class="desk-decisions">
@@ -447,7 +470,7 @@
                 </div>
               </section>
               <section class="desk-section">
-                <div class="case-section-label"><span>08</span><small>IN PLAIN WORDS</small></div>
+                <div class="case-section-label"><span>11</span><small>IN PLAIN WORDS</small></div>
                 <dl class="cga-glossary">
                   <div><dt>Black-box problem</dt><dd>We can test a solution and see its score, but not look inside to see why it is good.</dd></div>
                   <div><dt>Runtime</dt><dd>How many rounds the algorithm needs before it first finds the best solution. Counting rounds makes the answer independent of the computer.</dd></div>
@@ -2051,8 +2074,27 @@
                   <article><b>03</b><h4>Publish</h4><p>One click saves the change. The site is rebuilt and goes online by itself.</p></article>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>04</span><small>FROM UPLOAD TO PAGE</small></div>
+                <div class="deep">
+                  <h4>What happens after “Publish”.</h4><p class="deep-intro">Hedda uploads a file as it comes from the camera or the drawing program. Everything between that file and a fast page happens without further steps.</p>
+                  <ol class="desk-flow"><li><b>01</b><h5>Save</h5><p>The editor stores texts and files as a new version in the repository.</p></li><li><b>02</b><h5>Detect</h5><p>The change starts an automatic job on GitHub.</p></li><li><b>03</b><h5>Convert</h5><p>A Python script prepares every new photo, scan or PDF.</p></li><li><b>04</b><h5>Index</h5><p>A small list records which prepared version belongs to which upload.</p></li><li><b>05</b><h5>Rebuild</h5><p>The pages are generated again and go online.</p></li></ol>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>05</span><small>ONE FILE, SEVERAL SIZES</small></div>
+                <div class="deep">
+                  <h4>The right version at the right moment.</h4><p class="deep-intro">Architectural files can be enormous. Showing them directly would be slow, and shrinking them would lose the detail that matters. The site keeps both.</p>
+                  <div class="desk-table" tabindex="0"><table><thead><tr><th scope="col">Upload</th><th scope="col">On the page</th><th scope="col">When enlarged</th></tr></thead><tbody><tr><th scope="row">Large photo</th><td>Light copy, up to 2,000 pixels</td><td>The upload, or a lighter copy if it is over 6 MB</td></tr><tr><th scope="row">JPEG 2000 or TIFF</th><td>Converted to JPG</td><td>Detailed copy, up to 12,000 pixels</td></tr><tr><th scope="row">PDF drawing</th><td>Vector image, one for each page</td><td>The same file, sharp at any size</td></tr><tr><th scope="row">Small photo</th><td>The upload itself</td><td>The upload itself</td></tr></tbody></table></div>
+                  <div class="desk-grid deep-gap">
+                    <article><h4>Text becomes shape</h4><p>Letters in a drawing are converted to outlines. The plan looks as designed even if the visitor does not have the font.</p></article>
+                    <article><h4>No mistaken identity</h4><p>Two uploads can end up with the same simplified name. The script notices and gives one of them a short code, so no project shows another's photo.</p></article>
+                    <article><h4>Always the latest version</h4><p>Browsers may keep a file for hours. Each address carries a fingerprint of the content, so a changed image gets a new address.</p></article>
+                  </div>
+                </div>
+              </section>
               <section class="desk-section desk-hood">
-                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div class="case-section-label"><span>06</span><small>UNDER THE HOOD</small></div>
                 <div>
                   <h4>The editor stays simple because the system does the rest.</h4>
                   <div class="desk-decisions">
@@ -2060,11 +2102,20 @@
                     <article><h5>Drawings stay sharp</h5><p>PDF plans are turned into vector images where possible, so visitors can enlarge them without losing detail.</p></article>
                     <article><h5>Help inside the form</h5><p>Fields explain what they do and where the content will appear, so the editor needs no separate manual.</p></article>
                     <article><h5>Mistakes can be undone</h5><p>Every change is stored with its history, so an earlier version can be restored.</p></article>
+                    <article><h5>Work is not repeated</h5><p>A fingerprint of each upload shows whether it has changed. Images that are already prepared are left alone.</p></article>
+                    <article><h5>A broken file stays alone</h5><p>If one photo cannot be read, it is skipped and reported. The remaining uploads are still prepared.</p></article>
                   </div>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>07</span><small>CHOICES &amp; LIMITS</small></div>
+                <div class="deep">
+                  <h4>What it does not try to be.</h4>
+                  <div class="desk-limits"><article><small>TIMING</small><h5>Not instant</h5><p>A change appears after the site has been rebuilt, not at the moment of the click.</p></article><article><small>FILE SIZE</small><h5>Very large originals stay in the archive</h5><p>Files of 25 MB or more are not published themselves. Visitors see the prepared versions.</p></article><article><small>STRUCTURE</small><h5>Freedom within a design</h5><p>Content, order and photo layout can be changed in the editor. The overall design still lives in the code.</p></article></div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>08</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>English and German</h4><p>Each language has its own text field. If the German text is missing, the English one is shown.</p></article>
                   <article><h4>The CV too</h4><p>The CVs linked on the contact page are replaced from the same editor.</p></article>
@@ -2072,7 +2123,7 @@
                 </div>
               </section>
               <section class="desk-section hedda-detail">
-                <div class="case-section-label"><span>06</span><small>A SMALL DETAIL</small></div>
+                <div class="case-section-label"><span>09</span><small>A SMALL DETAIL</small></div>
                 <div class="hedda-sequence" aria-hidden="true">
                   <div class="hedda-stage"><svg class="hedda-mark" viewBox="-216 -249 432 498" aria-hidden="true"><rect x="-58.94" y="-238.66" width="206.95" height="169.64" /><rect x="93.44" y="-140.91" width="112.13" height="304.81" /><rect x="-58.94" y="109.28" width="206.96" height="129.38" /><rect x="-205.58" y="-140.91" width="201.27" height="304.73" /></svg></div><b class="mk-arrow">→</b><div class="hedda-stage"><i class="hedda-compact"></i></div><b class="mk-arrow">→</b><div class="hedda-stage hedda-cards"><i></i><i></i><i></i><i></i></div>
                 </div>
@@ -2119,8 +2170,35 @@
                   <article><b>03</b><h4>To Do</h4><p>One list for everything: add, tick off, remove.</p></article>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>04</span><small>FROM GESTURE TO DATA</small></div>
+                <div class="deep">
+                  <h4>What happens when an event is dragged.</h4><p class="deep-intro">A planner has to feel immediate, but it must never pretend that something was saved when it was not. Arc handles both by updating the screen first and keeping the previous state until the database agrees.</p>
+                  <ol class="desk-flow"><li><b>01</b><h5>Drag</h5><p>The calendar reports the new start and end of the event.</p></li><li><b>02</b><h5>Ask</h5><p>If the event repeats, a dialog asks what should change: this one, all future ones or the whole series. Cancelling puts it back.</p></li><li><b>03</b><h5>Show</h5><p>For an ordinary event the screen changes at once, without waiting for the database.</p></li><li><b>04</b><h5>Save</h5><p>The change is written to SQLite on the computer.</p></li><li><b>05</b><h5>Recover</h5><p>If saving fails, the earlier version returns instead of leaving a false picture.</p></li></ol>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>05</span><small>THE HARD PART</small></div>
+                <div class="deep">
+                  <h4>Repeating events, calculated on demand.</h4><p class="deep-intro">This is the part of a calendar that looks simplest and is not. The rules follow RFC 5545, the standard used by common calendar formats.</p>
+                  <div class="desk-formula" tabindex="0"><p><span>stored</span><code>one event + one rule, for example <em>FREQ=WEEKLY;INTERVAL=2;BYDAY=WE</em></code></p><p><span>on screen</span><code>expand(rule, visible dates) − cancelled + moved</code></p><p><span>one date</span><code>event id + original start = the identity of that occurrence</code></p></div>
+                  <p class="desk-caption">An event that repeats forever has infinitely many dates, but it occupies one row. Only the dates in view are ever calculated.</p>
+                  <div class="desk-grid deep-gap">
+                    <article><h4>An exception keeps its origin</h4><p>If Wednesday's class moves to Friday, Arc stores a small correction linked to the original Wednesday. The rule itself stays intact.</p></article>
+                    <article><h4>Moved across the edge</h4><p>A date can move from next week into this one. Its original place is not on screen, so the visible week alone would miss it. Arc checks for such cases separately.</p></article>
+                    <article><h4>Nine o'clock stays nine</h4><p>Dates are calculated in clock time and converted to exact moments afterwards. Adding seven times 24 hours would be an hour off when the clocks change.</p></article>
+                  </div>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>06</span><small>DATA MODEL</small></div>
+                <div class="deep">
+                  <h4>Five small tables.</h4>
+                  <div class="desk-table" tabindex="0"><table><thead><tr><th scope="col">Table</th><th scope="col">What it holds</th><th scope="col">Why it is separate</th></tr></thead><tbody><tr><th scope="row">events</th><td>Title, start, end, place, colour and an optional rule</td><td>A repeating series is still one row</td></tr><tr><th scope="row">event_overrides</th><td>Single dates that were moved, changed or cancelled</td><td>The series is never rewritten for one exception</td></tr><tr><th scope="row">day_notes</th><td>One page of formatted text per calendar date</td><td>A note belongs to a day, not to an event</td></tr><tr><th scope="row">todos</th><td>A title and whether it is done</td><td>Deliberately no dates, projects or priorities</td></tr><tr><th scope="row">settings</th><td>Theme, first weekday, time format, visible hours</td><td>Preferences stay apart from content</td></tr></tbody></table></div>
+                </div>
+              </section>
               <section class="desk-section desk-hood">
-                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div class="case-section-label"><span>07</span><small>UNDER THE HOOD</small></div>
                 <div>
                   <h4>About 4,000 lines, mostly TypeScript.</h4>
                   <div class="desk-decisions">
@@ -2128,11 +2206,20 @@
                     <article><h5>Exceptions live separately</h5><p>Moving one occurrence saves an override and leaves the series untouched. Changing “this and future” ends the old series and starts a new one.</p></article>
                     <article><h5>Images outside the database</h5><p>Large pasted images were not saved reliably inside the note text. They are now stored as files, and the note only points to them.</p></article>
                     <article><h5>A small native shell</h5><p>Tauri uses the system's own web view instead of bundling a browser. The installed app is about 6 MB.</p></article>
+                    <article><h5>Undo instead of “are you sure?”</h5><p>Deleting an event or a task happens immediately and offers an Undo. That is faster than a warning, and kinder when the click was a mistake.</p></article>
+                    <article><h5>A moment is not a day</h5><p>Events are stored as exact moments in time. Notes belong to a local calendar date. Keeping the two apart prevents a note from slipping to the day before.</p></article>
                   </div>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>08</span><small>CHOICES &amp; LIMITS</small></div>
+                <div class="deep">
+                  <h4>What it does not try to be.</h4>
+                  <div class="desk-limits"><article><small>ONE COMPUTER</small><h5>No synchronisation</h5><p>The data stays on one machine. That is the point of the app, but it also means that a phone cannot see it.</p></article><article><small>PARTIAL EXPORT</small><h5>A backup needs the data folder</h5><p>The Export button saves settings and loaded events. Notes and tasks are not included.</p></article><article><small>BY CHOICE</small><h5>The to-do list stays plain</h5><p>Tasks have no deadlines. Anything that needs a time belongs in the calendar.</p></article></div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>09</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>Edit one or all</h4><p>A repeating event can be changed for one occurrence, for all future ones or for the whole series.</p></article>
                   <article><h4>Clock changes handled</h4><p>A 09:00 event stays at 09:00 local time when daylight saving begins or ends.</p></article>
@@ -2140,7 +2227,7 @@
                 </div>
               </section>
               <section class="desk-section desk-setup">
-                <div class="case-section-label"><span>06</span><small>TRY IT</small></div>
+                <div class="case-section-label"><span>10</span><small>TRY IT</small></div>
                 <div><p>Needs Node.js, Rust and the Tauri prerequisites.</p><pre tabindex="0"><code>git clone https://github.com/MihneaStefanDAVID/arc-planner.git
 cd arc-planner
 npm install
@@ -2185,8 +2272,36 @@ npm run tauri build</code></pre></div>
                   <article><b>03</b><h4>Snap</h4><p>Pick the quality and format. The new PDF appears next to the original.</p></article>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>04</span><small>PAGE BY PAGE</small></div>
+                <div class="deep">
+                  <h4>A new document, never an edited one.</h4><p class="deep-intro">Removing text from a PDF is risky, because a file can hide information in many places. SnapPDF turns the problem around: it starts from an empty document and adds only pictures.</p>
+                  <ol class="desk-flow"><li><b>01</b><h5>Open</h5><p>The PDF is opened for reading. A protected file asks for its password.</p></li><li><b>02</b><h5>Select</h5><p>Pages marked for removal are left out before any work begins.</p></li><li><b>03</b><h5>Render</h5><p>Each page is drawn exactly as it appears, including annotations and rotation.</p></li><li><b>04</b><h5>Rebuild</h5><p>The picture is placed on a new page with the original dimensions.</p></li><li><b>05</b><h5>Save</h5><p>The author, title and other original details are not copied.</p></li></ol>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>05</span><small>THE ARITHMETIC</small></div>
+                <div class="deep">
+                  <h4>What does “200 dpi” cost?</h4><p class="deep-intro">A PDF page has a physical size but no pixels. Turning it into a picture means choosing how many, and that choice decides both sharpness and weight.</p>
+                  <div class="desk-formula" tabindex="0"><p><span>PDF unit</span><code>1 point = 1/72 inch</code></p><p><span>image size</span><code>pixels = points × dpi / 72</code></p><p><span>memory</span><code>width × height × 3 bytes</code></p></div>
+                  <p class="desk-caption">Doubling the resolution doubles both width and height, so it needs four times the memory.</p>
+                  <div class="desk-table" tabindex="0"><table><thead><tr><th scope="col">Setting for one A4 page</th><th scope="col">Pixels</th><th scope="col">Megapixels</th><th scope="col">Before compression</th></tr></thead><tbody><tr><th scope="row">Low · 100 dpi</th><td>826 × 1,169</td><td>1.0</td><td>2.9 MB</td></tr><tr><th scope="row">Normal · 150 dpi</th><td>1,240 × 1,754</td><td>2.2</td><td>6.5 MB</td></tr><tr><th scope="row">Good · 200 dpi</th><td>1,653 × 2,339</td><td>3.9</td><td>11.6 MB</td></tr><tr><th scope="row">Best · 300 dpi</th><td>2,479 × 3,508</td><td>8.7</td><td>26.1 MB</td></tr></tbody></table></div>
+                  <p class="desk-caption">A hundred pages at the best setting would need about 2.6 GB if they were all kept as raw images. This is why each one is released before the next is drawn. JPEG or PNG compression then makes the saved file much smaller.</p>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>06</span><small>THE PAGE PICKER</small></div>
+                <div class="deep">
+                  <h4>Choosing pages by looking at them.</h4>
+                  <div class="desk-grid">
+                    <article><h4>Click a thumbnail</h4><p>Pages to be removed turn red. A counter shows how many will go and how many will stay.</p></article>
+                    <article><h4>Or type a range</h4><p>“1, 3-5 8” is understood, commas or not. A page that doesn't exist gives a clear message instead of a surprise.</p></article>
+                    <article><h4>No waiting</h4><p>Small previews are drawn four at a time, so a long document can be scrolled while the rest is still appearing.</p></article>
+                  </div>
+                </div>
+              </section>
               <section class="desk-section desk-hood">
-                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div class="case-section-label"><span>07</span><small>UNDER THE HOOD</small></div>
                 <div>
                   <h4>One Python file, two ways to use it.</h4>
                   <div class="desk-decisions">
@@ -2194,11 +2309,20 @@ npm run tauri build</code></pre></div>
                     <article><h5>Memory stays under control</h5><p>Pages are processed one at a time and each full-size image is released before the next, which matters for long files at 300 dpi.</p></article>
                     <article><h5>The window stays responsive</h5><p>Conversion runs in the background, and page thumbnails are drawn a few at a time.</p></article>
                     <article><h5>App and command line</h5><p>The same conversion code serves both the window and a terminal command, with quality from 72 to 600 dpi.</p></article>
+                    <article><h5>Two threads, one rule</h5><p>The conversion runs beside the window, but only the main thread may show dialogs. When a password is needed, the worker asks the window and waits for the answer.</p></article>
+                    <article><h5>Failures stay separate</h5><p>If one file in a list cannot be converted, the others continue. The final message says which one failed and why.</p></article>
                   </div>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>08</span><small>CHOICES &amp; LIMITS</small></div>
+                <div class="deep">
+                  <h4>What it does not try to be.</h4>
+                  <div class="desk-limits"><article><small>ACCESSIBILITY</small><h5>Pictures cannot be searched</h5><p>Search, copying and screen readers stop working. The original should be kept for anyone who needs them.</p></article><article><small>SIZE</small><h5>The file may grow</h5><p>A short text document is tiny as text and much larger as images.</p></article><article><small>PROTECTION</small><h5>The password is not carried over</h5><p>A protected PDF can be converted with its password, but the new file opens without one.</p></article></div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>09</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>Nothing is uploaded</h4><p>The whole conversion runs on the Mac.</p></article>
                   <article><h4>Originals stay safe</h4><p>The app gives each result a new name instead of overwriting a file.</p></article>
@@ -2206,7 +2330,7 @@ npm run tauri build</code></pre></div>
                 </div>
               </section>
               <section class="desk-section desk-setup">
-                <div class="case-section-label"><span>06</span><small>TRY IT</small></div>
+                <div class="case-section-label"><span>10</span><small>TRY IT</small></div>
                 <div><p>Needs an Apple Silicon Mac and Python 3.11 from python.org.</p><pre tabindex="0"><code>git clone https://github.com/MihneaStefanDAVID/snappdf.git
 cd snappdf
 /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -m pip install -r requirements.txt
@@ -2251,8 +2375,35 @@ cd snappdf
                   <article><b>03</b><h4>Start writing</h4><p>The new document is saved next to the original, which is never changed.</p></article>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>04</span><small>FROM FILE TO PAGES</small></div>
+                <div class="deep">
+                  <h4>Two questions, then it works alone.</h4><p class="deep-intro">Behind the icon, a short script asks with ordinary Mac dialogs, chooses one of two Python programs and shows their report. There is no window to learn.</p>
+                  <ol class="desk-flow"><li><b>01</b><h5>Format</h5><p>A PDF to write on, or a document to type in?</p></li><li><b>02</b><h5>Source</h5><p>One file, or a folder with a whole course?</p></li><li><b>03</b><h5>Convert</h5><p>The matching converter builds one new page for every slide.</p></li><li><b>04</b><h5>Report</h5><p>A summary lists what worked and what did not.</p></li><li><b>05</b><h5>Reveal</h5><p>Finder opens at the result.</p></li></ol>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>05</span><small>THE GEOMETRY</small></div>
+                <div class="deep">
+                  <h4>Fitting any slide without distorting it.</h4><p class="deep-intro">Lecturers use every possible slide format. The layout is therefore calculated for each page, never assumed.</p>
+                  <div class="desk-formula" tabindex="0"><p><span>page</span><code>A4 landscape, 842 × 595 points, margin 24</code></p><p><span>columns</span><code>55% slide · 45% notes</code></p><p><span>scale</span><code>s = min(box width / slide width, box height / slide height)</code></p></div>
+                  <p class="desk-caption">The smaller ratio wins, so the slide always fits and keeps its proportions.</p>
+                  <div class="desk-grid deep-gap">
+                    <article><h4>A widescreen example</h4><p>A 960 × 540 slide meets a box of about 425 × 535 points. The width decides: s ≈ 0.44, and the slide becomes 425 × 239 points.</p></article>
+                    <article><h4>Why the top left?</h4><p>Unused space collects below the slide instead of around it. It becomes one useful area rather than two thin strips.</p></article>
+                    <article><h4>How many lines fit?</h4><p>In the Word version: (26.7 − 9.8 − 1.4 − 1.0) cm ÷ 0.53 cm gives 27 lines for a widescreen slide. The last 1.0 cm is a safety margin.</p></article>
+                  </div>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>06</span><small>TWO OUTPUTS</small></div>
+                <div class="deep">
+                  <h4>Same idea, different documents.</h4>
+                  <div class="desk-table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">PDF</th><th scope="col">Word / Pages</th></tr></thead><tbody><tr><th scope="row">Page</th><td>A4 landscape</td><td>A4 portrait</td></tr><tr><th scope="row">Slide</th><td>Left, original vector content</td><td>Top, image at three times the PDF size (216 dpi)</td></tr><tr><th scope="row">Notes</th><td>Right, for a pen or a tablet</td><td>Below, for the keyboard</td></tr><tr><th scope="row">Zooming in</th><td>Always sharp</td><td>Sharp up to the image resolution</td></tr><tr><th scope="row">Best for</th><td>Printing and handwriting</td><td>Typing and later editing</td></tr></tbody></table></div>
+                </div>
+              </section>
               <section class="desk-section desk-hood">
-                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div class="case-section-label"><span>07</span><small>UNDER THE HOOD</small></div>
                 <div>
                   <h4>Two converters behind one app.</h4>
                   <div class="desk-decisions">
@@ -2260,11 +2411,20 @@ cd snappdf
                     <article><h5>Word needs a different route</h5><p>Word and Pages files can't hold a PDF page in the same way, so the slide is rendered as a high-resolution image.</p></article>
                     <article><h5>Space is calculated</h5><p>The Word version measures the slide and fills the remaining height with blank lines, leaving a margin so that notes don't spill onto a second page.</p></article>
                     <article><h5>One bad file doesn't stop the rest</h5><p>In folder mode, a PDF that fails is listed in the final summary while the others continue.</p></article>
+                    <article><h5>No notes of notes</h5><p>Finished note PDFs are recognised by their name and skipped when a folder is converted a second time.</p></article>
+                    <article><h5>The right processor</h5><p>macOS may start script-based apps in Intel mode, where the PDF library cannot load. The launcher asks for native Apple Silicon explicitly.</p></article>
                   </div>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>08</span><small>CHOICES &amp; LIMITS</small></div>
+                <div class="deep">
+                  <h4>What it does not try to be.</h4>
+                  <div class="desk-limits"><article><small>IMPORTANT</small><h5>Converting again replaces the notes file</h5><p>A second conversion of the same PDF writes to the same name. Typed notes should be renamed or moved first.</p></article><article><small>FOLDERS</small><h5>One level only</h5><p>PDFs inside subfolders are not converted.</p></article><article><small>FORMAT</small><h5>No native Pages file</h5><p>Only Pages can write its own format, so the app creates a Word document that Pages opens and edits.</p></article></div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>09</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>Sharp slides</h4><p>The PDF version keeps the original vector content, so text stays crisp at any zoom.</p></article>
                   <article><h4>Two layouts</h4><p>Slide on the left with notes on the right, or slide on top with notes below.</p></article>
@@ -2272,7 +2432,7 @@ cd snappdf
                 </div>
               </section>
               <section class="desk-section desk-setup">
-                <div class="case-section-label"><span>06</span><small>TRY IT</small></div>
+                <div class="case-section-label"><span>10</span><small>TRY IT</small></div>
                 <div><p>Needs an Apple Silicon Mac and Python 3.11 from python.org.</p><pre tabindex="0"><code>git clone https://github.com/MihneaStefanDAVID/pdf-notes-maker.git
 cd pdf-notes-maker
 /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -m pip install -r requirements.txt
@@ -2317,8 +2477,35 @@ cd pdf-notes-maker
                   <article><b>03</b><h4>Extend</h4><p>Moonlight shows it on the tablet, ready for windows to be dragged across.</p></article>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>04</span><small>ONE SWITCH</small></div>
+                <div class="deep">
+                  <h4>Two states, one question.</h4><p class="deep-intro">The same icon means “on” and “off”. The app keeps no record of its own: it asks the system what is running. If the stream was closed in another way, the next click still does the right thing.</p>
+                  <ol class="desk-flow"><li><b>01</b><h5>Look</h5><p>The app checks whether the helper program is already running.</p></li><li><b>02</b><h5>Start</h5><p>If not, Terminal opens and creates a 1920 × 1200 display.</p></li><li><b>03</b><h5>Stream</h5><p>Sunshine captures that display and sends it as video.</p></li><li><b>04</b><h5>Receive</h5><p>Moonlight on the tablet decodes and shows it.</p></li><li><b>05</b><h5>Stop</h5><p>Opening the app again offers to end the stream and remove the display.</p></li></ol>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>05</span><small>WHY VIDEO?</small></div>
+                <div class="deep">
+                  <h4>A screen is a lot of data.</h4><p class="deep-intro">The Mac cannot simply send every pixel through the air. A short calculation shows why the picture has to travel as compressed video.</p>
+                  <div class="desk-formula" tabindex="0"><p><span>one image</span><code>1920 × 1200 = 2,304,000 pixels</code></p><p><span>colour</span><code>× 24 bits per pixel ≈ 55 million bits</code></p><p><span>movement</span><code>× 60 images per second ≈ 3.3 Gbit/s</code></p></div>
+                  <p class="desk-caption">An illustration of the raw data at 60 images per second. Few home networks could carry it wirelessly.</p>
+                  <div class="desk-grid deep-gap">
+                    <article><h4>Compress</h4><p>Most of a screen stays the same from one moment to the next. Video compression uses this and sends far less.</p></article>
+                    <article><h4>Hurry</h4><p>A film can be buffered for seconds. A mouse pointer cannot. Sunshine and Moonlight were made for game streaming, where delay matters just as much.</p></article>
+                    <article><h4>Match the shape</h4><p>1920 × 1200 has a 16:10 shape, which is common on tablets and leaves a little more height than a usual widescreen.</p></article>
+                  </div>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>06</span><small>THE CHAIN</small></div>
+                <div class="deep">
+                  <h4>Who does what.</h4><p class="deep-intro">The app itself is under 20 lines of AppleScript. Its value lies in connecting tools that already work well and hiding the routine between them.</p>
+                  <div class="desk-table" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where</th><th scope="col">Its job</th></tr></thead><tbody><tr><th scope="row">Tablet Display</th><td>Mac</td><td>Decides whether to start or stop</td></tr><tr><th scope="row">sunshine-vd</th><td>Mac</td><td>Creates the virtual display and starts the stream</td></tr><tr><th scope="row">Sunshine</th><td>Mac</td><td>Captures, compresses and sends the picture</td></tr><tr><th scope="row">Moonlight</th><td>Tablet</td><td>Receives and shows it</td></tr></tbody></table></div>
+                </div>
+              </section>
               <section class="desk-section desk-hood">
-                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div class="case-section-label"><span>07</span><small>UNDER THE HOOD</small></div>
                 <div>
                   <h4>A small switch over a longer chain.</h4>
                   <div class="desk-decisions">
@@ -2326,11 +2513,20 @@ cd pdf-notes-maker
                     <article><h5>Why it opens Terminal</h5><p>macOS grants screen recording app by app. Starting the helper through Terminal lets it use permissions that Terminal already has.</p></article>
                     <article><h5>A clean shutdown</h5><p>Stopping sends the helper an interrupt signal, so it can close the stream and remove the virtual screen itself.</p></article>
                     <article><h5>Standing on open source</h5><p>Sunshine sends the picture and Moonlight receives it. The app contributes the routine around them.</p></article>
+                    <article><h5>The running program is the truth</h5><p>Nothing is saved about being on or off. Asking the system avoids a switch that says “on” after a restart.</p></article>
+                    <article><h5>One line sets the size</h5><p>Width and height are plain values in the script. Another tablet needs one edit and a new build.</p></article>
                   </div>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>08</span><small>CHOICES &amp; LIMITS</small></div>
+                <div class="deep">
+                  <h4>What it does not try to be.</h4>
+                  <div class="desk-limits"><article><small>DEPENDENCY</small><h5>The helper is separate</h5><p>Without the sunshine-vd program, the app has no display to switch on.</p></article><article><small>NETWORK</small><h5>Only as smooth as the connection</h5><p>A weak wireless signal shows up as delay or blurred movement.</p></article><article><small>PERMISSIONS</small><h5>Terminal needs access</h5><p>macOS must allow Terminal to record the screen, a permission worth granting consciously.</p></article></div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>09</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>One switch</h4><p>The app detects whether the display is running and offers to stop it.</p></article>
                   <article><h4>Built on open source</h4><p>Sunshine and Moonlight do the streaming; this app makes them a one-click routine.</p></article>
@@ -2338,7 +2534,7 @@ cd pdf-notes-maker
                 </div>
               </section>
               <section class="desk-section desk-setup">
-                <div class="case-section-label"><span>06</span><small>TRY IT</small></div>
+                <div class="case-section-label"><span>10</span><small>TRY IT</small></div>
                 <div><p>Also needs Sunshine and the sunshine-vd helper on the Mac, and Moonlight on the tablet.</p><pre tabindex="0"><code>git clone https://github.com/MihneaStefanDAVID/tablet-display.git
 cd tablet-display
 ./build.sh
@@ -2383,8 +2579,31 @@ open "dist/Tablet Display.app"</code></pre></div>
                   <article><b>03</b><h4>Control</h4><p>scrcpy opens the tablet's screen in a window and keeps the tablet awake.</p></article>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>04</span><small>ONE DOUBLE-CLICK</small></div>
+                <div class="deep">
+                  <h4>What happens before the window appears.</h4><p class="deep-intro">scrcpy already does the difficult work. What was missing was the small routine around it: check the cable, explain a problem, start the right command.</p>
+                  <ol class="desk-flow"><li><b>01</b><h5>Prepare</h5><p>The script adds the folders where Homebrew keeps its tools.</p></li><li><b>02</b><h5>Ask</h5><p>adb lists the Android devices connected to the Mac.</p></li><li><b>03</b><h5>Count</h5><p>Only devices that have allowed debugging are counted.</p></li><li><b>04</b><h5>Launch</h5><p>scrcpy starts in the background and keeps the tablet awake.</p></li><li><b>05</b><h5>Leave</h5><p>The launcher closes. Only the tablet's screen remains.</p></li></ol>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>05</span><small>THE KEY LINE</small></div>
+                <div class="deep">
+                  <h4>Connected is not the same as ready.</h4>
+                  <div class="desk-formula" tabindex="0"><p><span>list</span><code>adb devices</code></p><p><span>filter</span><code>skip the heading, keep rows whose state is exactly “device”</code></p><p><span>count</span><code>0 → explain &nbsp;·&nbsp; otherwise → start</code></p></div>
+                  <p class="desk-caption">A tablet can be visible to the Mac and still refuse access. Counting only the state “device” avoids starting something that would fail.</p>
+                  <div class="desk-table" tabindex="0"><table><thead><tr><th scope="col">What adb reports</th><th scope="col">What it means</th><th scope="col">What the app does</th></tr></thead><tbody><tr><th scope="row">device</th><td>Connected and allowed</td><td>Starts scrcpy</td></tr><tr><th scope="row">unauthorized</th><td>The prompt on the tablet was not accepted</td><td>Asks for USB debugging to be allowed</td></tr><tr><th scope="row">offline</th><td>Visible, but not responding</td><td>Asks for the tablet to be plugged in</td></tr><tr><th scope="row">nothing</th><td>No cable, or debugging is off</td><td>Asks for the tablet to be plugged in</td></tr></tbody></table></div>
+                </div>
+              </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>06</span><small>TWO SIBLINGS</small></div>
+                <div class="deep">
+                  <h4>Tablet or Tablet Display?</h4><p class="deep-intro">The names are close, the directions are opposite. One brings the tablet to the Mac, the other extends the Mac to the tablet.</p>
+                  <div class="desk-table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Tablet</th><th scope="col">Tablet Display</th></tr></thead><tbody><tr><th scope="row">Whose screen?</th><td>The tablet's</td><td>The Mac's</td></tr><tr><th scope="row">Where is it shown?</th><td>In a window on the Mac</td><td>On the tablet</td></tr><tr><th scope="row">Connection</th><td>USB cable</td><td>Network</td></tr><tr><th scope="row">Useful for</th><td>Typing into tablet apps, showing them on the Mac</td><td>More room for windows</td></tr><tr><th scope="row">Built around</th><td>scrcpy and adb</td><td>Sunshine and Moonlight</td></tr></tbody></table></div>
+                </div>
+              </section>
               <section class="desk-section desk-hood">
-                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div class="case-section-label"><span>07</span><small>UNDER THE HOOD</small></div>
                 <div>
                   <h4>A short script that handles the awkward parts.</h4>
                   <div class="desk-decisions">
@@ -2392,11 +2611,20 @@ open "dist/Tablet Display.app"</code></pre></div>
                     <article><h5>Finding the tools</h5><p>Apps opened from the Finder don't see the Terminal's paths. The script adds the Homebrew folders itself.</p></article>
                     <article><h5>It steps aside</h5><p>scrcpy starts in the background and the launcher finishes, leaving only the tablet's window.</p></article>
                     <article><h5>A trace when something fails</h5><p>scrcpy's output goes to a log file, which shows what happened if no window appears.</p></article>
+                    <article><h5>A script that is a real app</h5><p>The build step compiles the AppleScript, adds the icon and signs the result for local use. It can live in the Dock like any other app.</p></article>
+                    <article><h5>The tablet stays awake</h5><p>A screen that locks after 30 seconds is useless in a window. scrcpy is asked to keep the tablet on while it is plugged in.</p></article>
                   </div>
                 </div>
               </section>
+              <section class="desk-section ">
+                <div class="case-section-label"><span>08</span><small>CHOICES &amp; LIMITS</small></div>
+                <div class="deep">
+                  <h4>What it does not try to be.</h4>
+                  <div class="desk-limits"><article><small>ONE DEVICE</small><h5>No choice between tablets</h5><p>With several Android devices connected, the app cannot decide. The others have to be unplugged.</p></article><article><small>CABLE</small><h5>Made for USB</h5><p>scrcpy can also work wirelessly, but the steps and messages here assume a cable.</p></article><article><small>TRUST</small><h5>Debugging is powerful</h5><p>USB debugging gives a computer deep access to the tablet. It should be allowed only on your own Mac.</p></article></div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>09</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>No Terminal</h4><p>A command-line routine becomes a normal app with an icon.</p></article>
                   <article><h4>Built on scrcpy</h4><p>The open-source scrcpy project does the mirroring; this is a small launcher around it.</p></article>
@@ -2404,7 +2632,7 @@ open "dist/Tablet Display.app"</code></pre></div>
                 </div>
               </section>
               <section class="desk-section desk-setup">
-                <div class="case-section-label"><span>06</span><small>TRY IT</small></div>
+                <div class="case-section-label"><span>10</span><small>TRY IT</small></div>
                 <div><p>Needs Homebrew, and USB debugging enabled on the tablet.</p><pre tabindex="0"><code>brew install scrcpy
 brew install --cask android-platform-tools
 git clone https://github.com/MihneaStefanDAVID/tablet.git
