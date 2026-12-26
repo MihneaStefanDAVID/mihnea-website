@@ -2456,3 +2456,26 @@ h1 em, h2 em { color: #4f8b2e; font-weight: 400; }
   .desk-decisions { grid-template-columns: 1fr; }
   .desk-setup pre { font-size: 11px; }
 }
+
+/* Hedda Oprea website */
+.hedda-project { grid-template-columns: 1fr .9fr; margin-top: 18px; cursor: pointer; transition: transform .2s ease,box-shadow .2s ease; }
+.hedda-project:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(50,78,63,.09); }
+.hedda-project:focus-visible { outline: 2px solid rgba(72,111,69,.5); outline-offset: 2px; }
+.hedda-preview { display: grid; min-height: 230px; place-items: center; background: #fbfbf8; }
+.hedda-mark { display: block; overflow: visible; }
+.hedda-mark rect { fill: none; stroke: #171717; stroke-width: 7; }
+.hedda-preview .hedda-mark { height: 150px; }
+.hedda-hero > .hedda-mark { justify-self: center; height: 230px; max-width: 100%; }
+.desk-link-quiet { margin-left: 6px; color: #416d55; background: rgba(255,255,255,.7); box-shadow: inset 0 0 0 1px rgba(64,105,78,.25); }
+.desk-link-quiet:hover { color: white; }
+.mock-hedda { gap: 18px; }
+.hedda-stage { display: grid; width: 168px; height: 130px; place-items: center; border-radius: 6px; background: #fff; box-shadow: 0 12px 26px rgba(45,75,57,.12); }
+.hedda-stage .hedda-mark { height: 84px; } .hedda-stage .hedda-mark rect { stroke-width: 9; }
+.hedda-compact { width: 30px; height: 30px; border: 2px solid #171717; }
+.hedda-cards { grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px; } .hedda-cards i { width: 100%; height: 100%; border: 1.5px solid #171717; background: linear-gradient(145deg,#e3e6df,#f4f4ef); }
+
+@media (max-width: 800px), (max-width: 1080px) and (pointer: coarse) {
+  .hedda-project { grid-template-columns: 1fr; }
+  .hedda-hero > .hedda-mark { grid-row: 1; justify-self: start; height: 110px; }
+  .desk-link-quiet { margin: 8px 0 0; }
+}

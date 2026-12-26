@@ -530,7 +530,7 @@ document.querySelector(".close-local-from-page")?.addEventListener("click", () =
   openPanel("engineering");
 });
 
-// The desktop apps share one window; each has its own case study.
+// The desktop apps and the Hedda Oprea website share one window; each has its own case study.
 function openDeskProject(id) {
   const study = document.querySelector(`#desk-case-${id}`);
   if (!study) return;
@@ -746,6 +746,8 @@ const SOLVY_EXTERNAL_LINKS = {
   github_pdf_notes: "https://github.com/MihneaStefanDAVID/pdf-notes-maker",
   github_tablet_display: "https://github.com/MihneaStefanDAVID/tablet-display",
   github_tablet: "https://github.com/MihneaStefanDAVID/tablet",
+  github_hedda: "https://github.com/MihneaStefanDAVID/website-hedda",
+  hedda_site: "https://heddaoprea.com",
   linkedin: "https://www.linkedin.com/in/mihnea-stefan-david-950893268/",
   instagram: "https://www.instagram.com/david_mihnea/",
   tsp_lab: "https://lab.mihdavid.com",
@@ -800,6 +802,7 @@ const solvyActionRunners = {
       pdf_notes: () => openDeskProject("pdf-notes"),
       tablet_display: () => openDeskProject("tablet-display"),
       tablet: () => openDeskProject("tablet"),
+      hedda: () => openDeskProject("hedda"),
     };
     projects[args.project]?.();
   },

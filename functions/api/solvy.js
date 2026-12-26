@@ -75,6 +75,7 @@ TA at ETH Zürich for: Algorithms and Data Structures (2024-2025, returning Sep 
   - PDF Notes Maker (pdf_notes): adds note space to lecture slides, output as PDF or Word/Pages; Python.
   - Tablet Display (tablet_display): uses a tablet as a wireless second monitor for the Mac, via Sunshine and Moonlight.
   - Tablet (tablet): shows and controls an Android tablet in a window on the Mac, via scrcpy.
+- Hedda Oprea website (open_project hedda, live at heddaoprea.com via open_external hedda_site): bilingual architecture portfolio Mihnea built for Hedda Oprea; the logo unfolds into the project grid on scroll; Eleventy, Decap CMS, automated image and PDF conversion. Refer to Hedda by name.
 - This website itself: a hand-built desktop OS in vanilla HTML/CSS/JS (open_project portfolio).
 Mihnea's favourite project is Local — if asked about his best or favourite project, that's the answer (not this website).
 
@@ -166,9 +167,9 @@ const TOOLS = [
       properties: {
         project: {
           type: "string",
-          enum: ["local", "football", "organisms", "spy", "mosquito", "tsp", "tsp_lab", "portfolio", "arc", "snappdf", "pdf_notes", "tablet_display", "tablet"],
+          enum: ["local", "football", "organisms", "spy", "mosquito", "tsp", "tsp_lab", "portfolio", "arc", "snappdf", "pdf_notes", "tablet_display", "tablet", "hedda"],
           description:
-            "local = Local messenger app, football = Parallel Football, organisms = Adaptive Organisms, spy = Spy challenge, mosquito = Mosquito challenge, tsp = Can We Cheat NP-Hardness study, tsp_lab = interactive TSP laboratory, portfolio = this website as a project, arc = Arc planner, snappdf = SnapPDF, pdf_notes = PDF Notes Maker, tablet_display = Tablet Display (tablet as second monitor), tablet = Tablet (Android screen on the Mac)",
+            "local = Local messenger app, football = Parallel Football, organisms = Adaptive Organisms, spy = Spy challenge, mosquito = Mosquito challenge, tsp = Can We Cheat NP-Hardness study, tsp_lab = interactive TSP laboratory, portfolio = this website as a project, arc = Arc planner, snappdf = SnapPDF, pdf_notes = PDF Notes Maker, tablet_display = Tablet Display (tablet as second monitor), tablet = Tablet (Android screen on the Mac), hedda = Hedda Oprea architecture portfolio website",
         },
       },
       required: ["project"],
@@ -221,11 +222,11 @@ const TOOLS = [
           type: "string",
           enum: [
             "github", "github_football", "github_mosquito", "github_organisms", "github_spy", "github_tsp",
-            "github_arc", "github_snappdf", "github_pdf_notes", "github_tablet_display", "github_tablet",
+            "github_arc", "github_snappdf", "github_pdf_notes", "github_tablet_display", "github_tablet", "github_hedda", "hedda_site",
             "linkedin", "instagram", "tsp_lab", "local_apk",
           ],
           description:
-            "github = Mihnea's GitHub profile, github_* = a specific project repository, linkedin / instagram = profiles, tsp_lab = the live interactive TSP laboratory, local_apk = download the Local messenger APK",
+            "github = Mihnea's GitHub profile, github_* = a specific project repository, linkedin / instagram = profiles, tsp_lab = the live interactive TSP laboratory, local_apk = download the Local messenger APK, hedda_site = the live heddaoprea.com website",
         },
       },
       required: ["target"],
@@ -673,6 +674,7 @@ const TARGET_NAMES = {
     tsp_lab: "TSP Lab", portfolio: "Website case study",
     arc: "Arc", snappdf: "SnapPDF", pdf_notes: "PDF Notes Maker",
     tablet_display: "Tablet Display", tablet: "Tablet",
+    hedda: "Hedda Oprea website",
   },
   open_document: {
     cv: "CV", football_report: "Parallel Football Report",
@@ -686,7 +688,8 @@ const TARGET_NAMES = {
     github: "GitHub", linkedin: "LinkedIn", instagram: "Instagram",
     github_arc: "Arc on GitHub", github_snappdf: "SnapPDF on GitHub",
     github_pdf_notes: "PDF Notes Maker on GitHub", github_tablet_display: "Tablet Display on GitHub",
-    github_tablet: "Tablet on GitHub",
+    github_tablet: "Tablet on GitHub", github_hedda: "Hedda Oprea website on GitHub",
+    hedda_site: "heddaoprea.com",
     tsp_lab: "TSP Lab (live)", local_apk: "Local APK",
   },
 };
@@ -769,9 +772,9 @@ const RELEVANCE = {
     community: /communit|comunit|civic|cauz|volunt|organiza|c[ăa]r[țt]i|book|read|lectur/i,
     journal: /journal|jurnal|blog|writ|articol|essay|eseu|reflect/i,
   },
-  project: /project|proiect|local\b|messenger|football|fotbal|organism|spy|mosquito|[țt][âa]n[țt]ar|tsp|np-?hard|laborator|\blab\b|apps?\b|aplica|android|\barc\b|planner|calendar|pdf|tablet/i,
+  project: /project|proiect|local\b|messenger|football|fotbal|organism|spy|mosquito|[țt][âa]n[țt]ar|tsp|np-?hard|laborator|\blab\b|apps?\b|aplica|android|\barc\b|planner|calendar|pdf|tablet|hedda|architect|arhitect|website/i,
   document: /\bcv\b|resume|curriculum|report|raport|statement|document|pdf|cite[șs]te|read/i,
-  external: /github|linkedin|instagram|social|apk|download|descarc|\blab\b|repo|profil/i,
+  external: /hedda|github|linkedin|instagram|social|apk|download|descarc|\blab\b|repo|profil/i,
   email: /e-?mail|contact|scri|mesaj|message|colabor|collab|reach|get in touch|întreb|intreb/i,
   teaching_file: /teach|preda|material|curs|week|s[ăa]pt[ăa]m[âa]n|exerci|pdf|file|fi[șs]ier|anp\b|and\b|intro/i,
 };
