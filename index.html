@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261226-hedda2" />
-    <script src="teaching-library.js?v=20261226-hedda2" defer></script>
-    <script src="script.js?v=20261226-hedda2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261226-research" />
+    <script src="teaching-library.js?v=20261226-research" defer></script>
+    <script src="script.js?v=20261226-research" defer></script>
   </head>
   <body>
     <header class="menu-bar">
@@ -277,10 +277,21 @@
               <p>My interests span theoretical computer science and computing education. I am drawn to simple questions whose answers expose deeper tensions between information, efficiency, human reasoning and rigorous guarantees.</p>
             </header>
 
+            <section class="research-feature desk-card" data-app="randomized" role="button" tabindex="0" aria-label="Open the randomized optimization research page">
+              <div class="feature-copy">
+                <div class="research-status"><i></i>Research complete · Results not yet public</div>
+                <small>01 / Randomized Algorithms</small>
+                <h3>What makes randomness <em>efficient?</em></h3>
+                <p>Some algorithms solve problems they cannot see, only by guessing, comparing and learning from the outcome. I studied when this provably works fast, and when it cannot. The work led to new theorems and to a behaviour that, to the best of our knowledge, had not been documented in this area before.</p>
+                <button class="portfolio-case-link">Explore the research ↗</button>
+              </div>
+              <div class="feature-bars" aria-hidden="true"><i style="height:94%"></i><i style="height:88%"></i><i style="height:95%"></i><i style="height:76%"></i><i style="height:90%"></i><i style="height:64%"></i><i style="height:82%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:38%"></i><i style="height:61%"></i><i style="height:48%"></i><i style="height:57%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:50%"></i><i style="height:36%"></i><i style="height:47%"></i><i style="height:53%"></i></div>
+            </section>
+
             <section class="research-current">
               <div class="research-status"><i></i>Current exploration · Work in progress</div>
               <div class="current-question">
-                <small>01 / Privacy × Mixing</small>
+                <small>02 / Privacy × Mixing</small>
                 <h3>Can mixing create privacy?</h3>
                 <p>I am currently exploring connections between the convergence of Markov chains and differential privacy. The guiding question is whether a chain's mixing behaviour, usually controlled in total variation distance, can yield meaningful privacy guarantees expressed through stronger notions such as Rényi divergence.</p>
               </div>
@@ -297,19 +308,19 @@
               </div>
               <div class="research-grid">
                 <article>
-                  <small>02 / Foundations</small>
+                  <small>03 / Foundations</small>
                   <h4>Private PAC Learning</h4>
                   <p>Understanding the sample complexity of private learners across realizable and agnostic settings, and how it is governed by combinatorial dimensions.</p>
                   <div><span>VC dimension</span><span>Littlestone dimension</span><span>RepDim</span></div>
                 </article>
                 <article>
-                  <small>03 / Trade-offs</small>
+                  <small>04 / Trade-offs</small>
                   <h4>Samples vs. Computation</h4>
                   <p>Investigating why information-theoretically elegant private learners can be computationally expensive, particularly for thresholds and halfspaces.</p>
                   <div><span>Halfspaces</span><span>Runtime</span><span>Lower bounds</span></div>
                 </article>
                 <article>
-                  <small>04 / Toolkit</small>
+                  <small>05 / Toolkit</small>
                   <h4>Geometry & Optimization</h4>
                   <p>Learning from the roles of center points, convex geometry, quasi-concave optimization and private linear algebra in constructing private algorithms.</p>
                   <div><span>Convexity</span><span>Tukey depth</span><span>Private optimization</span></div>
@@ -323,7 +334,7 @@
                 <small>University of Pennsylvania</small>
               </div>
               <div class="genai-copy">
-                <small>05 / Computing Education × GenAI</small>
+                <small>06 / Computing Education × GenAI</small>
                 <h3>Programming & Problem Solving<br />in the Age of Generative AI</h3>
                 <p>Building on UPenn's open-ended Programming and Problem Solving course, I will investigate how generative AI changes the balance between algorithmic thinking, implementation, analysis and communication.</p>
                 <p>The goal is not simply to ask whether an AI system can outperform students. It is to understand where it contributes: generating strategies, translating ideas into code, debugging, evaluating experiments, reproducing an approach from a written report, and explaining why a solution works.</p>
@@ -339,20 +350,68 @@
               </div>
             </section>
 
-            <section class="research-thesis">
-              <div>
-                <small>BACHELOR THESIS · COMING SOON</small>
-                <h3>A new theoretical question,<br />still taking shape.</h3>
-              </div>
-              <div>
-                <p>My bachelor thesis will be supervised by <strong>Prof. Dr. Johannes Lengler</strong>. The precise topic is still open, but it will live in theoretical computer science, with a likely focus on randomized algorithms and the mathematical ideas behind them.</p>
-                <span>Topic to be announced</span>
-              </div>
+            <section class="desk-case-study research-case" id="desk-case-randomized" data-name="Randomized Optimization" data-panel="research" hidden>
+              <header class="desk-hero">
+                <div>
+                  <small>01 / RESEARCH · ETH ZÜRICH</small>
+                  <h3>What makes<br />randomness <em>efficient?</em></h3>
+                  <p>A mathematical study of algorithms that learn from their own guesses. The question sounds simple: how long do they need to find the best solution, and what does that depend on? Answering it took a manuscript of more than 140 pages.</p>
+                  <div class="desk-meta"><span>Randomized algorithms</span><span>Runtime analysis</span><span>Probability theory</span><span>Stochastic processes</span></div>
+                </div>
+                <dl class="research-facts">
+                  <div><dt>STATUS</dt><dd>Complete, not yet public</dd></div>
+                  <div><dt>METHOD</dt><dd>Mathematical proof</dd></div>
+                  <div><dt>GUIDANCE</dt><dd>Prof. Dr. Johannes Lengler</dd></div>
+                </dl>
+              </header>
+              <section class="desk-section desk-idea">
+                <div class="case-section-label"><span>01</span><small>THE QUESTION</small></div>
+                <div><h4>Searching without a map.</h4><p>In many real problems there is no formula to solve. A design can only be simulated, an experiment only run, and all we learn is how good the result was. Randomized search algorithms work in exactly this setting. They are widely used, yet their settings are often chosen by habit or by trial and error, because proving how they behave is hard.</p></div>
+                <blockquote>Experiments show that an algorithm worked. A proof explains when it must, and when it cannot.</blockquote>
+              </section>
+              <section class="desk-section desk-view">
+                <div class="case-section-label"><span>02</span><small>TRY THE IDEA</small></div>
+                <div>
+                  <div class="cga-demo" id="cga-demo">
+                    <div class="cga-controls">
+                      <div role="group" aria-label="Learning style"><button data-k="150" aria-pressed="true">Cautious</button><button data-k="6" aria-pressed="false">Bold</button></div>
+                      <button class="cga-run">Run ▶</button>
+                    </div>
+                    <div class="cga-bars" aria-hidden="true"></div>
+                    <p class="cga-status" role="status">40 unknown bits. Every bar starts at 50%: the algorithm knows nothing yet.</p>
+                  </div>
+                  <p class="desk-caption">Each bar is the algorithm's belief that one bit should be 1. In every step it makes two guesses, keeps the better one as evidence and shifts its beliefs slightly. Cautious learning is steady but slow. Bold learning moves quickly, but luck can push it the wrong way. This is a textbook example on the simplest test problem, not one of the new results.</p>
+                </div>
+              </section>
+              <section class="desk-section">
+                <div class="case-section-label"><span>03</span><small>WHY IT IS HARD</small></div>
+                <div class="desk-grid">
+                  <article><b>01</b><h4>Everything is random</h4><p>The algorithm changes its own probabilities as it runs, so every step alters the odds of all the steps after it.</p></article>
+                  <article><b>02</b><h4>Signal hides in noise</h4><p>A better guess can still be wrong in many places. Real progress and pure luck can look the same for a long time.</p></article>
+                  <article><b>03</b><h4>Every size at once</h4><p>A simulation covers one case. A theorem has to keep holding as the problem grows without limit.</p></article>
+                </div>
+              </section>
+              <section class="desk-section desk-hood">
+                <div class="case-section-label"><span>04</span><small>WHY IT MATTERS</small></div>
+                <div>
+                  <h4>From “it seems to work” to knowing why.</h4>
+                  <div class="desk-decisions">
+                    <article><h5>New theorems</h5><p>The work proves new guarantees in both directions: what the algorithm can achieve, and limits that it cannot escape.</p></article>
+                    <article><h5>An unexpected behaviour</h5><p>The analysis revealed something that, to the best of our knowledge, had not been documented in the runtime theory of these algorithms.</p></article>
+                    <article><h5>Into less explored territory</h5><p>Careful learning is the better understood case. Much less was known about the bold one, where speed is tempting and randomness is strongest.</p></article>
+                    <article><h5>Tools for the next question</h5><p>The proofs needed their own mathematical tools, which may help others study related algorithms and choose their settings with reasons.</p></article>
+                  </div>
+                </div>
+              </section>
+              <footer class="desk-footer">
+                <div><small>WHAT COMES NEXT</small><p>The precise statements and proofs are not public yet and have not been peer reviewed. They will be shared here when the time is right.</p></div>
+                <button class="close-desk-from-page">Return to Research</button>
+              </footer>
             </section>
 
             <footer class="research-note">
               <span>STATUS</span>
-              <p>These are ongoing or upcoming, unpublished research directions. This page describes the questions that motivate me, not claimed results.</p>
+              <p>The first project is complete, but its results are not public yet. The others are ongoing or upcoming, unpublished directions: they describe the questions that motivate me, not claimed results.</p>
             </footer>
           </article>
 
@@ -2552,7 +2611,7 @@ cd tablet
       <section class="app-window project-window desk-window" id="desk-window" aria-label="Desktop app project">
         <div class="window-titlebar">
           <div class="traffic"><button class="close-desk" aria-label="Close desktop app project"></button><span></span><span></span></div>
-          <div class="window-title"><span>Mihnea</span><b>/</b><span>Engineering</span><b>/</b><strong id="desk-window-title">Desktop App</strong></div>
+          <div class="window-title"><span>Mihnea</span><b>/</b><span id="desk-window-section">Engineering</span><b>/</b><strong id="desk-window-title">Desktop App</strong></div>
           <a class="project-github" id="desk-window-github" href="https://github.com/MihneaStefanDAVID" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
         <div class="project-window-body" id="desk-window-body"></div>

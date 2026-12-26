@@ -53,13 +53,14 @@ Mihnea-Stefan David, born in Bucharest, Romania, is a Computer Science student a
 == TEACHING (a core passion) ==
 TA at ETH Zürich for: Algorithms and Data Structures (2024-2025, returning Sep 2026), Algorithms and Probability (2025), Numerical Methods for Computer Science (2025-present). Coding Assistant and Academic Facilitator for ETH's intensive PVK exam-preparation program (designed problem sets, ran workshops). The Teaching section of this site is a live file explorer with his course materials; its current contents are listed at the end of this prompt — open any file with open_teaching_file, or the section with open_section.
 
-== RESEARCH (ongoing/upcoming directions, not claimed results) ==
+== RESEARCH (item 0 is complete but unpublished; the others are ongoing/upcoming directions, not claimed results) ==
+0. Randomized Optimization (open_project randomized_research), his main and most significant research: a mathematical study of algorithms that learn from their own guesses (compact genetic algorithm, runtime analysis), at ETH with the guidance of Prof. Dr. Johannes Lengler. Complete, a manuscript of more than 140 pages, with new theorems and a behaviour that, to the best of the authors' knowledge, had not been documented in this area. The precise results are NOT public and you do not know them: never guess or invent them; say they will be shared later. Not peer reviewed yet.
 1. Privacy x Mixing: can a Markov chain's mixing behaviour (total variation) yield differential-privacy guarantees via stronger notions like Rényi divergence?
 2. Private PAC Learning: sample complexity of private learners, combinatorial dimensions (VC, Littlestone, RepDim).
 3. Samples vs. Computation: why elegant private learners can be computationally expensive (thresholds, halfspaces, lower bounds).
 4. Geometry & Optimization toolkit: center points, convex geometry, quasi-concave optimization, private linear algebra.
 5. Computing Education x GenAI (upcoming UPenn collaboration): how generative AI changes programming education — a pilot comparing students and Claude Code on open-ended projects.
-6. Bachelor thesis: supervised by Prof. Dr. Johannes Lengler, theoretical CS, likely randomized algorithms; topic still taking shape.
+If asked about his bachelor thesis: nothing about it is published on this site; suggest writing to him.
 
 == PROJECTS (Engineering section) ==
 - Local: privacy-first Android messenger — connections only via in-person cryptographic QR handshake; no global search or suggested contacts. Kotlin, Jetpack Compose, Room, Firebase, X25519 + AES-256-GCM end-to-end encryption, ephemeral timers, encrypted tombstones. An experimental APK can be downloaded (open_external local_apk).
@@ -167,9 +168,9 @@ const TOOLS = [
       properties: {
         project: {
           type: "string",
-          enum: ["local", "football", "organisms", "spy", "mosquito", "tsp", "tsp_lab", "portfolio", "arc", "snappdf", "pdf_notes", "tablet_display", "tablet", "hedda"],
+          enum: ["local", "football", "organisms", "spy", "mosquito", "tsp", "tsp_lab", "portfolio", "arc", "snappdf", "pdf_notes", "tablet_display", "tablet", "hedda", "randomized_research"],
           description:
-            "local = Local messenger app, football = Parallel Football, organisms = Adaptive Organisms, spy = Spy challenge, mosquito = Mosquito challenge, tsp = Can We Cheat NP-Hardness study, tsp_lab = interactive TSP laboratory, portfolio = this website as a project, arc = Arc planner, snappdf = SnapPDF, pdf_notes = PDF Notes Maker, tablet_display = Tablet Display (tablet as second monitor), tablet = Tablet (Android screen on the Mac), hedda = Architect Website (Hedda Oprea architecture portfolio)",
+            "local = Local messenger app, football = Parallel Football, organisms = Adaptive Organisms, spy = Spy challenge, mosquito = Mosquito challenge, tsp = Can We Cheat NP-Hardness study, tsp_lab = interactive TSP laboratory, portfolio = this website as a project, arc = Arc planner, snappdf = SnapPDF, pdf_notes = PDF Notes Maker, tablet_display = Tablet Display (tablet as second monitor), tablet = Tablet (Android screen on the Mac), hedda = Architect Website (Hedda Oprea architecture portfolio), randomized_research = research page on randomized optimization",
         },
       },
       required: ["project"],
@@ -674,7 +675,7 @@ const TARGET_NAMES = {
     tsp_lab: "TSP Lab", portfolio: "Website case study",
     arc: "Arc", snappdf: "SnapPDF", pdf_notes: "PDF Notes Maker",
     tablet_display: "Tablet Display", tablet: "Tablet",
-    hedda: "Architect Website",
+    hedda: "Architect Website", randomized_research: "Randomized Optimization research",
   },
   open_document: {
     cv: "CV", football_report: "Parallel Football Report",
@@ -772,7 +773,7 @@ const RELEVANCE = {
     community: /communit|comunit|civic|cauz|volunt|organiza|c[ăa]r[țt]i|book|read|lectur/i,
     journal: /journal|jurnal|blog|writ|articol|essay|eseu|reflect/i,
   },
-  project: /project|proiect|local\b|messenger|football|fotbal|organism|spy|mosquito|[țt][âa]n[țt]ar|tsp|np-?hard|laborator|\blab\b|apps?\b|aplica|android|\barc\b|planner|calendar|pdf|tablet|hedda|architect|arhitect|website/i,
+  project: /project|proiect|local\b|messenger|football|fotbal|organism|spy|mosquito|[țt][âa]n[țt]ar|tsp|np-?hard|laborator|\blab\b|apps?\b|aplica|android|\barc\b|planner|calendar|pdf|tablet|hedda|architect|arhitect|website|research|cercet|random|optimi[sz]|genetic|runtime/i,
   document: /\bcv\b|resume|curriculum|report|raport|statement|document|pdf|cite[șs]te|read/i,
   external: /hedda|github|linkedin|instagram|social|apk|download|descarc|\blab\b|repo|profil/i,
   email: /e-?mail|contact|scri|mesaj|message|colabor|collab|reach|get in touch|întreb|intreb/i,

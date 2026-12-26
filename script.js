@@ -530,14 +530,20 @@ document.querySelector(".close-local-from-page")?.addEventListener("click", () =
   openPanel("engineering");
 });
 
-// The desktop apps and the Hedda Oprea website share one window; each has its own case study.
+// The desktop apps, the Hedda Oprea website and the research page share one window; each has its own case study.
+let deskWindowPanel = "engineering";
+
 function openDeskProject(id) {
   const study = document.querySelector(`#desk-case-${id}`);
   if (!study) return;
   document.querySelectorAll(".desk-case-study").forEach((item) => { item.hidden = item !== study; });
   if (study.parentElement !== deskWindowBody) deskWindowBody.append(study);
   document.querySelector("#desk-window-title").textContent = study.dataset.name;
-  document.querySelector("#desk-window-github").href = study.dataset.repo;
+  const github = document.querySelector("#desk-window-github");
+  github.style.visibility = study.dataset.repo ? "" : "hidden";
+  if (study.dataset.repo) github.href = study.dataset.repo;
+  deskWindowPanel = study.dataset.panel || "engineering";
+  document.querySelector("#desk-window-section").textContent = deskWindowPanel === "research" ? "Research" : "Engineering";
   deskWindow.setAttribute("aria-label", `${study.dataset.name} project`);
   document.querySelectorAll(".app-window.open").forEach((item) => {
     if (item !== aiWindow) item.classList.remove("open");
@@ -560,9 +566,69 @@ document.querySelectorAll(".desk-card").forEach((card) => {
 document.querySelectorAll(".close-desk, .close-desk-from-page").forEach((button) => {
   button.addEventListener("click", () => {
     deskWindow.classList.remove("open");
-    openPanel("engineering");
+    openPanel(deskWindowPanel);
   });
 });
+
+// Teaching demo: the compact genetic algorithm on OneMax, the simplest benchmark.
+(() => {
+  const demo = document.querySelector("#cga-demo");
+  if (!demo) return;
+  const N = 40;
+  const MAX_STEPS = 20000;
+  const barsBox = demo.querySelector(".cga-bars");
+  const status = demo.querySelector(".cga-status");
+  const styles = [...demo.querySelectorAll("[data-k]")];
+  const bars = Array.from({ length: N }, () => barsBox.appendChild(document.createElement("i")));
+  let k = 150;
+  let run = 0;
+  let p = [];
+
+  const draw = () => bars.forEach((bar, i) => {
+    bar.style.height = `${p[i] * 100}%`;
+    bar.classList.toggle("low", p[i] < 0.35);
+  });
+  const reset = () => { run += 1; p = Array(N).fill(0.5); draw(); };
+  const sample = () => p.map((q) => (Math.random() < q ? 1 : 0));
+  const ones = (x) => x.reduce((sum, bit) => sum + bit, 0);
+
+  const step = () => {
+    let x = sample();
+    let y = sample();
+    if (ones(y) > ones(x)) [x, y] = [y, x];
+    for (let i = 0; i < N; i += 1) {
+      p[i] = Math.min(1 - 1 / N, Math.max(1 / N, p[i] + (x[i] - y[i]) / k));
+    }
+    return ones(x) === N;
+  };
+
+  const start = () => {
+    reset();
+    const current = run;
+    const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let steps = 0;
+    const frame = () => {
+      if (current !== run) return;
+      let found = false;
+      for (let i = 0; (instant || i < 5) && !found && steps < MAX_STEPS; i += 1) { found = step(); steps += 1; }
+      draw();
+      const count = steps.toLocaleString("en-US");
+      if (found) status.textContent = `Found the best solution after ${count} comparisons. Run it again: chance will change the number.`;
+      else if (steps >= MAX_STEPS) status.textContent = `Still searching after ${count} comparisons. This run was unlucky.`;
+      else { status.textContent = `Learning… ${count} comparisons`; requestAnimationFrame(frame); }
+    };
+    status.textContent = "Learning…";
+    frame();
+  };
+
+  styles.forEach((button) => button.addEventListener("click", () => {
+    k = Number(button.dataset.k);
+    styles.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+    start();
+  }));
+  demo.querySelector(".cga-run").addEventListener("click", start);
+  reset();
+})();
 
 function loadTspLab() {
   if (!tspLabIframe || !tspLabLoader) return;
@@ -697,7 +763,7 @@ function answer(question) {
   const query = question.toLowerCase();
   if (query.includes("research") || query.includes("privacy") || query.includes("pac") || query.includes("theory") || query.includes("genai") || query.includes("generative ai") || query.includes("upenn") || query.includes("problem solving")) {
     openPanel("research");
-    return "I've opened Research. Mihnea explores differential privacy, private learning and computational efficiency. He is also beginning a collaboration at UPenn on programming and problem solving in the GenAI era: what AI can implement or discover, what still requires human judgment, and how computer science courses should adapt.";
+    return "I've opened Research. Mihnea recently completed a theoretical study of randomized optimization, whose results are not public yet. He also explores differential privacy, private learning and computational efficiency. He is also beginning a collaboration at UPenn on programming and problem solving in the GenAI era: what AI can implement or discover, what still requires human judgment, and how computer science courses should adapt.";
   }
   if (query.includes("project") || query.includes("engineering") || query.includes("work") || query.includes("build") || query.includes("imc")) {
     openPanel("engineering");
@@ -803,6 +869,7 @@ const solvyActionRunners = {
       tablet_display: () => openDeskProject("tablet-display"),
       tablet: () => openDeskProject("tablet"),
       hedda: () => openDeskProject("hedda"),
+      randomized_research: () => openDeskProject("randomized"),
     };
     projects[args.project]?.();
   },
