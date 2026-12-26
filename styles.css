@@ -2473,8 +2473,22 @@ h1 em, h2 em { color: #4f8b2e; font-weight: 400; }
 .hedda-stage .hedda-mark { height: 84px; } .hedda-stage .hedda-mark rect { stroke-width: 9; }
 .hedda-compact { width: 30px; height: 30px; border: 2px solid #171717; }
 .hedda-cards { grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px; } .hedda-cards i { width: 100%; height: 100%; border: 1.5px solid #171717; background: linear-gradient(145deg,#e3e6df,#f4f4ef); }
+.cms-figure { flex: 1; min-width: 0; }
+.cms-editor, .cms-page { height: 292px; overflow: hidden; border: 1px solid rgba(52,88,67,.14); border-radius: 10px; background: white; box-shadow: 0 14px 28px rgba(45,75,57,.13); text-align: left; }
+.cms-bar { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid rgba(52,88,67,.12); font-size: 8.5px; } .cms-bar b { padding: 5px 10px; border-radius: 6px; color: white; background: #568c3c; font-size: 8px; }
+.cms-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 12px; } .cms-fields .wide { grid-column: 1 / -1; }
+.cms-fields label { color: #6d7c73; font: 6.5px var(--mono); } .cms-fields label > span { margin-top: 4px; padding: 6px 8px; border: 1px solid rgba(52,88,67,.16); border-radius: 5px; color: #284438; } .cms-fields label > span:not(.mk-lines):not(.cms-row) { display: block; font: 9px var(--sans); }
+.cms-fields .mk-lines { gap: 5px; }
+.cms-row { display: flex; align-items: center; gap: 5px; } .cms-row u { color: #8b9a91; font-size: 9px; text-decoration: none; } .cms-row i, .cms-gallery i { flex: 1; height: 17px; border-radius: 3px; background: linear-gradient(145deg,#d5dfd2,#eceee3); }
+.cms-page { display: grid; grid-template-columns: .8fr 1.2fr; gap: 14px; padding: 16px; } .cms-page small { margin-right: 10px; color: #6d7c73; font-size: 7px; } .cms-page strong { display: block; margin: 18px 0 14px; font-size: 12px; font-weight: 500; }
+.cms-gallery p { display: flex; gap: 6px; margin: 0 0 6px; } .cms-gallery p:first-child i { height: 118px; } .cms-gallery p:last-child i { height: 78px; }
+.hedda-detail { grid-template-columns: 110px auto 1fr; align-items: center; padding-top: 26px; padding-bottom: 26px; } .hedda-detail > p { margin: 0; color: #5d6d64; font-size: 9.5px; line-height: 1.65; }
+.hedda-sequence { display: flex; align-items: center; gap: 9px; } .hedda-sequence .mk-arrow { font-size: 16px; transform: none; }
+.hedda-sequence .hedda-stage { width: 84px; height: 64px; box-shadow: 0 5px 12px rgba(45,75,57,.1); } .hedda-sequence .hedda-mark { height: 42px; } .hedda-sequence .hedda-compact { width: 16px; height: 16px; } .hedda-sequence .hedda-cards { gap: 4px; padding: 8px; }
 
 @media (max-width: 800px), (max-width: 1080px) and (pointer: coarse) {
+  .cms-figure { flex: none; width: 100%; }
+  .hedda-detail { grid-template-columns: 1fr; } .hedda-detail > p { font-size: 12.5px; }
   .hedda-project { grid-template-columns: 1fr; }
   .hedda-hero > .hedda-mark { grid-row: 1; justify-self: start; height: 110px; }
   .desk-link-quiet { margin: 8px 0 0; }

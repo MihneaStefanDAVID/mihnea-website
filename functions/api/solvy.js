@@ -75,7 +75,7 @@ TA at ETH Zürich for: Algorithms and Data Structures (2024-2025, returning Sep 
   - PDF Notes Maker (pdf_notes): adds note space to lecture slides, output as PDF or Word/Pages; Python.
   - Tablet Display (tablet_display): uses a tablet as a wireless second monitor for the Mac, via Sunshine and Moonlight.
   - Tablet (tablet): shows and controls an Android tablet in a window on the Mac, via scrcpy.
-- Hedda Oprea website (open_project hedda, live at heddaoprea.com via open_external hedda_site): bilingual architecture portfolio Mihnea built for Hedda Oprea; the logo unfolds into the project grid on scroll; Eleventy, Decap CMS, automated image and PDF conversion. Refer to Hedda by name.
+- Architect Website (open_project hedda, live at heddaoprea.com via open_external hedda_site): bilingual architecture portfolio Mihnea built for Hedda Oprea. Main point: Hedda updates it independently through a visual editor (texts, photos, drawings, CV), without code; uploads are converted automatically. Eleventy, Decap CMS, Python, GitHub Actions. Small detail: the logo opens into the first projects on scroll. Refer to Hedda by name.
 - This website itself: a hand-built desktop OS in vanilla HTML/CSS/JS (open_project portfolio).
 Mihnea's favourite project is Local — if asked about his best or favourite project, that's the answer (not this website).
 
@@ -169,7 +169,7 @@ const TOOLS = [
           type: "string",
           enum: ["local", "football", "organisms", "spy", "mosquito", "tsp", "tsp_lab", "portfolio", "arc", "snappdf", "pdf_notes", "tablet_display", "tablet", "hedda"],
           description:
-            "local = Local messenger app, football = Parallel Football, organisms = Adaptive Organisms, spy = Spy challenge, mosquito = Mosquito challenge, tsp = Can We Cheat NP-Hardness study, tsp_lab = interactive TSP laboratory, portfolio = this website as a project, arc = Arc planner, snappdf = SnapPDF, pdf_notes = PDF Notes Maker, tablet_display = Tablet Display (tablet as second monitor), tablet = Tablet (Android screen on the Mac), hedda = Hedda Oprea architecture portfolio website",
+            "local = Local messenger app, football = Parallel Football, organisms = Adaptive Organisms, spy = Spy challenge, mosquito = Mosquito challenge, tsp = Can We Cheat NP-Hardness study, tsp_lab = interactive TSP laboratory, portfolio = this website as a project, arc = Arc planner, snappdf = SnapPDF, pdf_notes = PDF Notes Maker, tablet_display = Tablet Display (tablet as second monitor), tablet = Tablet (Android screen on the Mac), hedda = Architect Website (Hedda Oprea architecture portfolio)",
         },
       },
       required: ["project"],
@@ -674,7 +674,7 @@ const TARGET_NAMES = {
     tsp_lab: "TSP Lab", portfolio: "Website case study",
     arc: "Arc", snappdf: "SnapPDF", pdf_notes: "PDF Notes Maker",
     tablet_display: "Tablet Display", tablet: "Tablet",
-    hedda: "Hedda Oprea website",
+    hedda: "Architect Website",
   },
   open_document: {
     cv: "CV", football_report: "Parallel Football Report",
@@ -688,7 +688,7 @@ const TARGET_NAMES = {
     github: "GitHub", linkedin: "LinkedIn", instagram: "Instagram",
     github_arc: "Arc on GitHub", github_snappdf: "SnapPDF on GitHub",
     github_pdf_notes: "PDF Notes Maker on GitHub", github_tablet_display: "Tablet Display on GitHub",
-    github_tablet: "Tablet on GitHub", github_hedda: "Hedda Oprea website on GitHub",
+    github_tablet: "Tablet on GitHub", github_hedda: "Architect Website on GitHub",
     hedda_site: "heddaoprea.com",
     tsp_lab: "TSP Lab (live)", local_apk: "Local APK",
   },

@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261226-hedda" />
-    <script src="teaching-library.js?v=20261226-hedda" defer></script>
-    <script src="script.js?v=20261226-hedda" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261226-hedda2" />
+    <script src="teaching-library.js?v=20261226-hedda2" defer></script>
+    <script src="script.js?v=20261226-hedda2" defer></script>
   </head>
   <body>
     <header class="menu-bar">
@@ -1880,11 +1880,11 @@
             </section>
 
             <section class="standalone-projects">
-              <article class="featured-project hedda-project desk-card" data-app="hedda" role="button" tabindex="0" aria-label="Open Hedda Oprea website project">
+              <article class="featured-project hedda-project desk-card" data-app="hedda" role="button" tabindex="0" aria-label="Open Architect Website project">
                 <div class="featured-project-copy">
-                  <small>13 / WEBSITE · ARCHITECTURE PORTFOLIO</small>
-                  <h3>Hedda Oprea</h3>
-                  <p>A quiet, bilingual portfolio for architecture. The logo unfolds into the projects as you scroll, and new work can be published without touching the code.</p>
+                  <small>13 / WEBSITE · SELF-MANAGED PORTFOLIO</small>
+                  <h3>Architect Website</h3>
+                  <p>Hedda Oprea's architecture portfolio, with its own editor: Hedda adds projects, texts and drawings and publishes them directly, without code.</p>
                   <div><span>Eleventy</span><span>JavaScript</span><span>Decap CMS</span><span>Python</span></div>
                   <button class="portfolio-case-link">Open project ↗</button>
                 </div>
@@ -1892,12 +1892,12 @@
               </article>
             </section>
 
-            <section class="desk-case-study" id="desk-case-hedda" data-name="Hedda Oprea" data-repo="https://github.com/MihneaStefanDAVID/website-hedda" hidden>
+            <section class="desk-case-study" id="desk-case-hedda" data-name="Architect Website" data-repo="https://github.com/MihneaStefanDAVID/website-hedda" hidden>
               <header class="desk-hero hedda-hero">
                 <div>
-                  <small>13 / WEBSITE · 2026</small>
-                  <h3>A logo that<br />becomes <em>the page.</em></h3>
-                  <p>The portfolio website of Hedda Oprea, built for architectural work: large drawings, photographs, models and film. The design stays quiet so that the projects can speak, while the system behind it makes them easy to update.</p>
+                  <small>13 / ARCHITECT WEBSITE · 2026</small>
+                  <h3>Built once.<br />Updated <em>by Hedda.</em></h3>
+                  <p>The architecture portfolio of Hedda Oprea, with its own editor. Projects, texts, photos and drawings can be added, rearranged and published directly by Hedda, without code and without waiting for me.</p>
                   <div class="desk-meta"><span>Eleventy</span><span>Nunjucks</span><span>JavaScript</span><span>Decap CMS</span><span>Python</span><span>GitHub Actions</span></div>
                   <a class="desk-link" href="https://heddaoprea.com" target="_blank" rel="noopener">Visit heddaoprea.com ↗</a>
                   <a class="desk-link desk-link-quiet" href="https://github.com/MihneaStefanDAVID/website-hedda" target="_blank" rel="noopener">View code on GitHub ↗</a>
@@ -1906,49 +1906,66 @@
               </header>
               <section class="desk-section desk-idea">
                 <div class="case-section-label"><span>01</span><small>THE IDEA</small></div>
-                <div><h4>Let the drawings lead.</h4><p>An architecture portfolio has two audiences: the visitor, who should see the work and not the website, and the author, who should be able to add a project without asking a developer. The site was designed for both, with almost no interface on one side and a full editor on the other.</p></div>
-                <blockquote>Four rectangles introduce the name, then make room for the work.</blockquote>
+                <div><h4>A website should not need its developer.</h4><p>A portfolio changes all the time: a new semester, a better photo, a corrected sentence. If each change has to go through a developer, the site is soon out of date. So the main thing I built is not a set of pages, but a way for Hedda to keep them current.</p></div>
+                <blockquote>The best sign that it works: most changes are no longer mine.</blockquote>
               </section>
               <section class="desk-section desk-view">
                 <div class="case-section-label"><span>02</span><small>IN PICTURES</small></div>
                 <div>
                   <div class="desk-mock mock-hedda" aria-hidden="true">
-                    <figure><div class="hedda-stage"><svg class="hedda-mark" viewBox="-216 -249 432 498" aria-hidden="true"><rect x="-58.94" y="-238.66" width="206.95" height="169.64" /><rect x="93.44" y="-140.91" width="112.13" height="304.81" /><rect x="-58.94" y="109.28" width="206.96" height="129.38" /><rect x="-205.58" y="-140.91" width="201.27" height="304.73" /></svg></div><figcaption>01 / MARK<br />The logo, centred</figcaption></figure>
+                    <figure class="cms-figure"><div class="cms-editor">
+                      <div class="cms-bar"><span>Projects / New project</span><b>Publish</b></div>
+                      <div class="cms-fields">
+                        <label>TITLE<span>New project</span></label>
+                        <label>SEMESTER<span>FS26</span></label>
+                        <label class="wide">TEXT (ENGLISH)<span class="mk-lines"><i></i><i></i></span></label>
+                        <label class="wide">TEXT (GERMAN)<span class="mk-lines"><i></i><i></i></span></label>
+                        <label class="wide">PHOTO ROWS<span class="cms-row"><u>⠿</u><i></i><i></i></span><span class="cms-row"><u>⠿</u><i></i><i></i><i></i></span></label>
+                      </div>
+                    </div><figcaption>THE EDITOR<br />Fill in, drag, publish</figcaption></figure>
                     <b class="mk-arrow">→</b>
-                    <figure><div class="hedda-stage"><i class="hedda-compact"></i></div><figcaption>02 / GATHER<br />Four frames become one</figcaption></figure>
-                    <b class="mk-arrow">→</b>
-                    <figure><div class="hedda-stage hedda-cards"><i></i><i></i><i></i><i></i></div><figcaption>03 / OPEN<br />Each frame finds a project</figcaption></figure>
+                    <figure class="cms-figure"><div class="cms-page">
+                      <div><small>go back</small><small>EN / DE</small><strong>New project</strong><span class="mk-lines"><i></i><i></i><i></i><i></i><i></i></span></div>
+                      <div class="cms-gallery"><p><i></i><i></i></p><p><i></i><i></i><i></i></p></div>
+                    </div><figcaption>THE WEBSITE<br />Rebuilt automatically</figcaption></figure>
                   </div>
-                  <p class="desk-caption">The opening sequence follows the scroll position: move forward and it unfolds, move back and it closes again.</p>
+                  <p class="desk-caption">A simplified view: what Hedda enters in the editor becomes a finished project page.</p>
                 </div>
               </section>
               <section class="desk-section">
                 <div class="case-section-label"><span>03</span><small>HOW IT WORKS</small></div>
                 <div class="desk-grid">
-                  <article><b>01</b><h4>Write</h4><p>Texts, photos, films and PDFs are added in a visual editor, with separate fields for English and German.</p></article>
-                  <article><b>02</b><h4>Prepare</h4><p>An automated job turns the uploads into formats and sizes that suit the web.</p></article>
-                  <article><b>03</b><h4>Publish</h4><p>The pages are rebuilt as plain static files and go online.</p></article>
+                  <article><b>01</b><h4>Edit</h4><p>Hedda signs in to a private editor in the browser and fills in simple fields: title, semester, text, photos.</p></article>
+                  <article><b>02</b><h4>Arrange</h4><p>Projects, photo rows and the images inside them can be reordered. Each row has its own size and alignment.</p></article>
+                  <article><b>03</b><h4>Publish</h4><p>One click saves the change. The site is rebuilt and goes online by itself.</p></article>
                 </div>
               </section>
               <section class="desk-section desk-hood">
                 <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
                 <div>
-                  <h4>Small details, carefully handled.</h4>
+                  <h4>The editor stays simple because the system does the rest.</h4>
                   <div class="desk-decisions">
-                    <article><h5>Geometry from the real logo</h5><p>The four rectangles use coordinates taken from the original vector file. Their destinations are measured from the project cards on the page, so the animation fits any screen.</p></article>
-                    <article><h5>Drawings stay drawings</h5><p>PDF pages become SVGs where possible, so plans and sections stay sharp when enlarged. Pages that are only photographs, or too heavy, become JPGs.</p></article>
-                    <article><h5>Two versions of a large photo</h5><p>Pages load a light version first. A larger one is used when the visitor enlarges the image.</p></article>
-                    <article><h5>Returning to the same place</h5><p>Leaving a project brings the visitor back to where they were, instead of replaying the opening from the top. Safari needed its own handling.</p></article>
+                    <article><h5>Uploads need no preparation</h5><p>Heavy photos, and formats that browsers can't show, are converted automatically, without resizing or exporting them first.</p></article>
+                    <article><h5>Drawings stay sharp</h5><p>PDF plans are turned into vector images where possible, so visitors can enlarge them without losing detail.</p></article>
+                    <article><h5>Help inside the form</h5><p>Fields explain what they do and where the content will appear, so the editor needs no separate manual.</p></article>
+                    <article><h5>Mistakes can be undone</h5><p>Every change is stored with its history, so an earlier version can be restored.</p></article>
                   </div>
                 </div>
               </section>
               <section class="desk-section desk-notes">
                 <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
-                  <article><h4>Two languages</h4><p>Project pages switch between English and German. If a translation is missing, the English text is shown.</p></article>
+                  <article><h4>English and German</h4><p>Each language has its own text field. If the German text is missing, the English one is shown.</p></article>
+                  <article><h4>The CV too</h4><p>The CVs linked on the contact page are replaced from the same editor.</p></article>
                   <article><h4>Two page types</h4><p>A project can pair text with images, or give the whole width to the images.</p></article>
-                  <article><h4>Editing without code</h4><p>The editor saves to the repository, so every change has a history and can be undone.</p></article>
                 </div>
+              </section>
+              <section class="desk-section hedda-detail">
+                <div class="case-section-label"><span>06</span><small>A SMALL DETAIL</small></div>
+                <div class="hedda-sequence" aria-hidden="true">
+                  <div class="hedda-stage"><svg class="hedda-mark" viewBox="-216 -249 432 498" aria-hidden="true"><rect x="-58.94" y="-238.66" width="206.95" height="169.64" /><rect x="93.44" y="-140.91" width="112.13" height="304.81" /><rect x="-58.94" y="109.28" width="206.96" height="129.38" /><rect x="-205.58" y="-140.91" width="201.27" height="304.73" /></svg></div><b class="mk-arrow">→</b><div class="hedda-stage"><i class="hedda-compact"></i></div><b class="mk-arrow">→</b><div class="hedda-stage hedda-cards"><i></i><i></i><i></i><i></i></div>
+                </div>
+                <p>On the home page, the logo's four rectangles come together and then open into the first four projects as the visitor scrolls.</p>
               </section>
               <footer class="desk-footer">
                 <div><small>LIVE SITE</small><p>The projects and images shown on heddaoprea.com belong to Hedda Oprea and the people credited there.</p></div>
