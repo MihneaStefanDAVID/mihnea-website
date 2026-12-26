@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261226-research" />
-    <script src="teaching-library.js?v=20261226-research" defer></script>
-    <script src="script.js?v=20261226-research" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261226-research2" />
+    <script src="teaching-library.js?v=20261226-research2" defer></script>
+    <script src="script.js?v=20261226-research2" defer></script>
   </head>
   <body>
     <header class="menu-bar">
@@ -282,7 +282,7 @@
                 <div class="research-status"><i></i>Research complete · Results not yet public</div>
                 <small>01 / Randomized Algorithms</small>
                 <h3>What makes randomness <em>efficient?</em></h3>
-                <p>Some algorithms solve problems they cannot see, only by guessing, comparing and learning from the outcome. I studied when this provably works fast, and when it cannot. The work led to new theorems and to a behaviour that, to the best of our knowledge, had not been documented in this area before.</p>
+                <p>Some algorithms solve problems they cannot see, only by guessing, comparing and learning from the outcome. I studied one of the simplest, the compact Genetic Algorithm: when it provably works fast, and when it cannot. The work led to new theorems and to a behaviour that, to the best of our knowledge, had not been documented in this area before.</p>
                 <button class="portfolio-case-link">Explore the research ↗</button>
               </div>
               <div class="feature-bars" aria-hidden="true"><i style="height:94%"></i><i style="height:88%"></i><i style="height:95%"></i><i style="height:76%"></i><i style="height:90%"></i><i style="height:64%"></i><i style="height:82%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:38%"></i><i style="height:61%"></i><i style="height:48%"></i><i style="height:57%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:50%"></i><i style="height:36%"></i><i style="height:47%"></i><i style="height:53%"></i></div>
@@ -355,8 +355,8 @@
                 <div>
                   <small>01 / RESEARCH · ETH ZÜRICH</small>
                   <h3>What makes<br />randomness <em>efficient?</em></h3>
-                  <p>A mathematical study of algorithms that learn from their own guesses. The question sounds simple: how long do they need to find the best solution, and what does that depend on? Answering it took a manuscript of more than 140 pages.</p>
-                  <div class="desk-meta"><span>Randomized algorithms</span><span>Runtime analysis</span><span>Probability theory</span><span>Stochastic processes</span></div>
+                  <p>A mathematical study of the compact Genetic Algorithm, a simple method that learns from its own guesses. The question sounds simple too: how long does it need to find the best solution, and what does that depend on? Answering it took a manuscript of more than 140 pages.</p>
+                  <div class="desk-meta"><span>Compact Genetic Algorithm</span><span>Randomized algorithms</span><span>Runtime analysis</span><span>Probability theory</span><span>Stochastic processes</span></div>
                 </div>
                 <dl class="research-facts">
                   <div><dt>STATUS</dt><dd>Complete, not yet public</dd></div>
@@ -366,11 +366,25 @@
               </header>
               <section class="desk-section desk-idea">
                 <div class="case-section-label"><span>01</span><small>THE QUESTION</small></div>
-                <div><h4>Searching without a map.</h4><p>In many real problems there is no formula to solve. A design can only be simulated, an experiment only run, and all we learn is how good the result was. Randomized search algorithms work in exactly this setting. They are widely used, yet their settings are often chosen by habit or by trial and error, because proving how they behave is hard.</p></div>
+                <div><h4>Searching without a map.</h4><p>In many real problems there is no formula to solve. A design can only be simulated, an experiment only run, and all we learn is how good the result was. Randomized search algorithms work in exactly this setting. They try something, look at the score and use it to make a better attempt. Such methods are widely used, yet their settings are often chosen by habit or by trial and error, because proving how they behave is hard.</p></div>
                 <blockquote>Experiments show that an algorithm worked. A proof explains when it must, and when it cannot.</blockquote>
               </section>
+              <section class="desk-section">
+                <div class="case-section-label"><span>02</span><small>THE ALGORITHM</small></div>
+                <div class="cga-explain">
+                  <h4>Meet the compact Genetic Algorithm.</h4>
+                  <p>Classical genetic algorithms imitate evolution: they keep a large population of candidate solutions, combine the good ones and discard the rest. The compact Genetic Algorithm, or cGA, was introduced in the late 1990s with an elegant shortcut. It forgets the population and remembers only one probability for each yes-or-no decision: how likely “yes” seems to be the right choice.</p>
+                  <p>For a problem with 1,000 decisions, a population of 1,000 candidates means storing a million bits. The cGA stores 1,000 numbers. From them it can produce new candidates whenever it needs to.</p>
+                  <div class="cga-round" role="img" aria-label="One round with five decisions. Guess A is 1 0 1 1 0 and scores 3. Guess B is 0 0 1 0 1 and scores 2. A wins, so the first and fourth probabilities go up and the fifth goes down.">
+                    <div><small>GUESS A · SCORE 3 · WINS</small><p><i class="on">1</i><i class="">0</i><i class="on">1</i><i class="on">1</i><i class="">0</i></p></div>
+                    <div><small>GUESS B · SCORE 2</small><p><i class="">0</i><i class="">0</i><i class="on">1</i><i class="">0</i><i class="on">1</i></p></div>
+                    <div><small>THE PROBABILITIES MOVE</small><p><i class="up">↑</i><i>=</i><i>=</i><i class="up">↑</i><i class="down">↓</i></p></div>
+                  </div>
+                  <p class="desk-caption">One round, in a game where the score is simply the number of ones. The algorithm draws two guesses and moves towards the winner wherever they differ. Look at the last position: a one is better there, but the winner had a zero, so the algorithm learns the wrong lesson. Over many rounds, such mistakes have to be outweighed by real progress.</p>
+                </div>
+              </section>
               <section class="desk-section desk-view">
-                <div class="case-section-label"><span>02</span><small>TRY THE IDEA</small></div>
+                <div class="case-section-label"><span>03</span><small>TRY IT YOURSELF</small></div>
                 <div>
                   <div class="cga-demo" id="cga-demo">
                     <div class="cga-controls">
@@ -384,15 +398,44 @@
                 </div>
               </section>
               <section class="desk-section">
-                <div class="case-section-label"><span>03</span><small>WHY IT IS HARD</small></div>
+                <div class="case-section-label"><span>04</span><small>WHAT WE WANT TO SHOW</small></div>
+                <div class="cga-explain">
+                  <h4>Four questions behind the proofs.</h4>
+                  <p>The central choice is how strongly the algorithm reacts to each comparison. React too little, and learning takes very long. React too much, and a few unlucky rounds can erase what it has learned. We want to replace intuition about this balance with precise statements.</p>
+                  <div class="desk-grid cga-questions">
+                  <article><b>01</b><h4>How long, at worst?</h4><p>Some problems are harder than others. Can we give one guarantee that covers a whole family of them, including the most difficult?</p></article>
+                  <article><b>02</b><h4>Does boldness pay off?</h4><p>Large steps could save a lot of time. When is that advantage real, and when does randomness take over?</p></article>
+                  <article><b>03</b><h4>How much do settings decide?</h4><p>The same algorithm can be configured in many ways. Which choices are harmless details, and which ones deserve real care?</p></article>
+                  <article><b>04</b><h4>What can never be beaten?</h4><p>Is there a minimum amount of time that no clever configuration can avoid?</p></article>
+                  </div>
+                </div>
+              </section>
+              <section class="desk-section">
+                <div class="case-section-label"><span>05</span><small>WHY IT IS HARD</small></div>
                 <div class="desk-grid">
                   <article><b>01</b><h4>Everything is random</h4><p>The algorithm changes its own probabilities as it runs, so every step alters the odds of all the steps after it.</p></article>
                   <article><b>02</b><h4>Signal hides in noise</h4><p>A better guess can still be wrong in many places. Real progress and pure luck can look the same for a long time.</p></article>
                   <article><b>03</b><h4>Every size at once</h4><p>A simulation covers one case. A theorem has to keep holding as the problem grows without limit.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-notes">
+                <div class="case-section-label"><span>06</span><small>WHERE IT CAN BE USED</small></div>
+                <div class="cga-explain">
+                  <h4>Whenever trying is easier than solving.</h4>
+                  <p>The idea fits any problem in which a solution can be described by a series of choices and then tested, even if nobody can write down a formula for the best one.</p>
+                  <div class="desk-grid">
+                  <article><h4>Engineering design</h4><p>Which parts, shapes or materials to combine, when each design can only be judged by a simulation.</p></article>
+                  <article><h4>Planning and scheduling</h4><p>Which shifts, routes or machines to use, when the number of possible plans is far too large to check.</p></article>
+                  <article><h4>Machine learning</h4><p>Which inputs a model should use, or how to configure it, when every option has to be trained and measured.</p></article>
+                  <article><h4>Science and experiments</h4><p>Which combination to test next in the laboratory, when each experiment costs time and money.</p></article>
+                  <article><h4>Small devices</h4><p>How to optimize on hardware with little memory, where storing a whole population is not an option.</p></article>
+                  <article><h4>Learning systems</h4><p>The same principle, making successful choices more likely, also appears in methods used in reinforcement learning.</p></article>
+                  </div>
+                  <p class="cga-bridge"><strong>How theory connects to this.</strong> The proofs do not solve these applications directly. They study clean model problems in which every effect can be isolated, much as physics studies motion without friction first. What carries over is understanding: which risks to expect, which settings to question and where speed has a price.</p>
+                </div>
+              </section>
               <section class="desk-section desk-hood">
-                <div class="case-section-label"><span>04</span><small>WHY IT MATTERS</small></div>
+                <div class="case-section-label"><span>07</span><small>WHY IT MATTERS</small></div>
                 <div>
                   <h4>From “it seems to work” to knowing why.</h4>
                   <div class="desk-decisions">
@@ -402,6 +445,15 @@
                     <article><h5>Tools for the next question</h5><p>The proofs needed their own mathematical tools, which may help others study related algorithms and choose their settings with reasons.</p></article>
                   </div>
                 </div>
+              </section>
+              <section class="desk-section">
+                <div class="case-section-label"><span>08</span><small>IN PLAIN WORDS</small></div>
+                <dl class="cga-glossary">
+                  <div><dt>Black-box problem</dt><dd>We can test a solution and see its score, but not look inside to see why it is good.</dd></div>
+                  <div><dt>Runtime</dt><dd>How many rounds the algorithm needs before it first finds the best solution. Counting rounds makes the answer independent of the computer.</dd></div>
+                  <div><dt>Genetic drift</dt><dd>Movement caused by chance alone. A probability can wander in the wrong direction although nothing in the problem pushes it there.</dd></div>
+                  <div><dt>With high probability</dt><dd>A random algorithm can always be unlucky. This means that the chance of an exception shrinks towards zero as the problem grows.</dd></div>
+                </dl>
               </section>
               <footer class="desk-footer">
                 <div><small>WHAT COMES NEXT</small><p>The precise statements and proofs are not public yet and have not been peer reviewed. They will be shared here when the time is right.</p></div>

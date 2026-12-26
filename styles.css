@@ -2527,3 +2527,18 @@ h1 em, h2 em { color: #4f8b2e; font-weight: 400; }
   .research-facts dt { font-size: 9px; } .cga-demo { padding: 16px; } .cga-bars { gap: 2px; }
   .cga-controls button { padding: 11px 15px; font-size: 11px; } .cga-status { min-height: 3.2em; font-size: 11px; }
 }
+.cga-explain h4 { margin: 0 0 14px; font: 400 30px/1.05 var(--serif); letter-spacing: -.02em; }
+.cga-explain > p:not(.desk-caption) { max-width: 660px; margin: 0 0 14px; color: #625a6e; font-size: 10.5px; line-height: 1.75; }
+.cga-explain .desk-grid { margin-top: 22px; } .cga-explain .desk-grid h4 { margin: 0 0 9px; font-size: 20px; line-height: 1.1; letter-spacing: 0; }
+.cga-questions { grid-template-columns: 1fr 1fr; }
+.cga-round { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 22px; } .cga-round > div { padding: 18px; border: 1px solid rgba(97,74,126,.15); border-radius: 12px; background: rgba(255,255,255,.65); }
+.cga-round small { color: #705c8b; font: 7px var(--mono); letter-spacing: .06em; } .cga-round p { display: flex; gap: 5px; margin: 14px 0 0; }
+.cga-round i { display: grid; flex: 1; max-width: 38px; height: 34px; place-items: center; border-radius: 6px; color: #746a80; background: #eeeaf3; font: normal 12px var(--mono); } .cga-round i.on, .cga-round i.up { color: white; background: #8f70ba; } .cga-round i.down { color: #fff; background: #b96f4b; }
+.research-case .desk-notes { background: linear-gradient(135deg,#eee8f6,#f6f1e4); }
+.cga-explain > .cga-bridge:not(.desk-caption) { max-width: none; margin: 14px 0 0; padding: 20px 22px; border-left: 3px solid #8f70ba; border-radius: 0 12px 12px 0; background: rgba(255,255,255,.6); } .cga-bridge strong { color: #43345c; font-weight: 600; }
+.cga-glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 34px; margin: 0; } .cga-glossary dt { font: 400 18px/1.2 var(--serif); } .cga-glossary dd { margin: 7px 0 0; color: #625a6e; font-size: 9.5px; line-height: 1.7; }
+
+@media (max-width: 800px), (max-width: 1080px) and (pointer: coarse) {
+  .cga-explain > p:not(.desk-caption) { font-size: 13px; } .cga-round, .cga-questions, .cga-glossary { grid-template-columns: 1fr; }
+  .cga-round small { font-size: 9px; } .cga-glossary dt { font-size: 20px; } .cga-glossary dd { font-size: 12.5px; }
+}
