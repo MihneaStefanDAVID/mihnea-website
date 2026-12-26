@@ -69,6 +69,12 @@ TA at ETH Zürich for: Algorithms and Data Structures (2024-2025, returning Sep 
   - Parallel Football: four teams on a 32x32 grid racing for 1,020 footballs in Java; finished top two in most configurations.
   - Adaptive Organisms: survival, learning and population control in an unknown, changing world.
 - Can We Cheat NP-Hardness?: parameterization & approximation theory (45-page theoretical report + 26-page practical report) plus a live interactive TSP laboratory at lab.mihdavid.com (Python/Flask, Canvas, Leaflet + OSRM, real road networks) — open it with open_external tsp_lab or open_project tsp_lab.
+- Desktop apps (five small Mac apps built for his own routine, code on GitHub):
+  - Arc (open_project arc): local-first planner with a calendar, daily notes and one to-do list; Tauri, Rust, React, SQLite; no account or cloud. Not the Arc browser.
+  - SnapPDF (snappdf): turns a PDF into an image-only PDF with no selectable text; Python. Not a redaction tool.
+  - PDF Notes Maker (pdf_notes): adds note space to lecture slides, output as PDF or Word/Pages; Python.
+  - Tablet Display (tablet_display): uses a tablet as a wireless second monitor for the Mac, via Sunshine and Moonlight.
+  - Tablet (tablet): shows and controls an Android tablet in a window on the Mac, via scrcpy.
 - This website itself: a hand-built desktop OS in vanilla HTML/CSS/JS (open_project portfolio).
 Mihnea's favourite project is Local — if asked about his best or favourite project, that's the answer (not this website).
 
@@ -160,9 +166,9 @@ const TOOLS = [
       properties: {
         project: {
           type: "string",
-          enum: ["local", "football", "organisms", "spy", "mosquito", "tsp", "tsp_lab", "portfolio"],
+          enum: ["local", "football", "organisms", "spy", "mosquito", "tsp", "tsp_lab", "portfolio", "arc", "snappdf", "pdf_notes", "tablet_display", "tablet"],
           description:
-            "local = Local messenger app, football = Parallel Football, organisms = Adaptive Organisms, spy = Spy challenge, mosquito = Mosquito challenge, tsp = Can We Cheat NP-Hardness study, tsp_lab = interactive TSP laboratory, portfolio = this website as a project",
+            "local = Local messenger app, football = Parallel Football, organisms = Adaptive Organisms, spy = Spy challenge, mosquito = Mosquito challenge, tsp = Can We Cheat NP-Hardness study, tsp_lab = interactive TSP laboratory, portfolio = this website as a project, arc = Arc planner, snappdf = SnapPDF, pdf_notes = PDF Notes Maker, tablet_display = Tablet Display (tablet as second monitor), tablet = Tablet (Android screen on the Mac)",
         },
       },
       required: ["project"],
@@ -215,6 +221,7 @@ const TOOLS = [
           type: "string",
           enum: [
             "github", "github_football", "github_mosquito", "github_organisms", "github_spy", "github_tsp",
+            "github_arc", "github_snappdf", "github_pdf_notes", "github_tablet_display", "github_tablet",
             "linkedin", "instagram", "tsp_lab", "local_apk",
           ],
           description:
@@ -664,6 +671,8 @@ const TARGET_NAMES = {
     local: "Local", football: "Parallel Football", organisms: "Adaptive Organisms",
     spy: "Spy", mosquito: "Mosquito", tsp: "Can We Cheat NP-Hardness?",
     tsp_lab: "TSP Lab", portfolio: "Website case study",
+    arc: "Arc", snappdf: "SnapPDF", pdf_notes: "PDF Notes Maker",
+    tablet_display: "Tablet Display", tablet: "Tablet",
   },
   open_document: {
     cv: "CV", football_report: "Parallel Football Report",
@@ -675,6 +684,9 @@ const TARGET_NAMES = {
   },
   open_external: {
     github: "GitHub", linkedin: "LinkedIn", instagram: "Instagram",
+    github_arc: "Arc on GitHub", github_snappdf: "SnapPDF on GitHub",
+    github_pdf_notes: "PDF Notes Maker on GitHub", github_tablet_display: "Tablet Display on GitHub",
+    github_tablet: "Tablet on GitHub",
     tsp_lab: "TSP Lab (live)", local_apk: "Local APK",
   },
 };
@@ -752,12 +764,12 @@ const RELEVANCE = {
     welcome: /contact|email|mail|reach|leg[ăa]tur|scri|mesaj/i,
     about: /\babout\b|despre|who is|cine (e|este)|story|poveste|background|bio|interes|himself/i,
     research: /research|cercet|privacy|pac\b|thesis|tez[ăa]|theory|teoretic|markov|differential/i,
-    engineering: /project|proiect|engineer|inginer|build|software|\bapp\b|aplica|cod(e|ing)?\b/i,
+    engineering: /project|proiect|engineer|inginer|build|software|\bapps?\b|aplica|cod(e|ing)?\b/i,
     teaching: /teach|preda|material|curs|resurs|assistant|asistent|exerci|tutor|\bta\b/i,
     community: /communit|comunit|civic|cauz|volunt|organiza|c[ăa]r[țt]i|book|read|lectur/i,
     journal: /journal|jurnal|blog|writ|articol|essay|eseu|reflect/i,
   },
-  project: /project|proiect|local\b|messenger|football|fotbal|organism|spy|mosquito|[țt][âa]n[țt]ar|tsp|np-?hard|laborator|\blab\b|app\b|aplica|android/i,
+  project: /project|proiect|local\b|messenger|football|fotbal|organism|spy|mosquito|[țt][âa]n[țt]ar|tsp|np-?hard|laborator|\blab\b|apps?\b|aplica|android|\barc\b|planner|calendar|pdf|tablet/i,
   document: /\bcv\b|resume|curriculum|report|raport|statement|document|pdf|cite[șs]te|read/i,
   external: /github|linkedin|instagram|social|apk|download|descarc|\blab\b|repo|profil/i,
   email: /e-?mail|contact|scri|mesaj|message|colabor|collab|reach|get in touch|întreb|intreb/i,

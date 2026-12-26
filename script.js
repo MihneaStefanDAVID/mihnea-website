@@ -33,6 +33,8 @@ const portfolioCaseStudy = document.querySelector("#portfolio-case-study");
 const localWindow = document.querySelector("#local-window");
 const localWindowBody = document.querySelector("#local-window-body");
 const localCaseStudy = document.querySelector("#local-case-study");
+const deskWindow = document.querySelector("#desk-window");
+const deskWindowBody = document.querySelector("#desk-window-body");
 const tspLabWindow = document.querySelector("#tsp-lab-window");
 const tspLabIframe = document.querySelector("#tsp-lab-iframe");
 const tspLabLoader = document.querySelector("#tsp-lab-loader");
@@ -127,6 +129,7 @@ function openPdf(url, name, returnTo = null) {
   tspWindow.classList.remove("open");
   portfolioWindow?.classList.remove("open");
   localWindow?.classList.remove("open");
+  deskWindow?.classList.remove("open");
   desktopIntro.classList.add("hidden");
 }
 
@@ -140,6 +143,7 @@ function openPanel(name) {
   tspWindow.classList.remove("open");
   portfolioWindow?.classList.remove("open");
   localWindow?.classList.remove("open");
+  deskWindow?.classList.remove("open");
   document.querySelectorAll(".panel").forEach((panel) => {
     panel.classList.toggle("active", panel.id === `panel-${name}`);
   });
@@ -313,6 +317,7 @@ function openFootballProject() {
   tspWindow.classList.remove("open");
   portfolioWindow?.classList.remove("open");
   localWindow?.classList.remove("open");
+  deskWindow?.classList.remove("open");
   footballWindow.classList.add("open");
   footballWindowBody.scrollTop = 0;
   desktopIntro.classList.add("hidden");
@@ -345,6 +350,7 @@ function openOrganismsProject() {
   tspWindow.classList.remove("open");
   portfolioWindow?.classList.remove("open");
   localWindow?.classList.remove("open");
+  deskWindow?.classList.remove("open");
   organismsWindow.classList.add("open");
   organismsWindowBody.scrollTop = 0;
   desktopIntro.classList.add("hidden");
@@ -372,6 +378,7 @@ function openSpyProject() {
   tspWindow.classList.remove("open");
   portfolioWindow?.classList.remove("open");
   localWindow?.classList.remove("open");
+  deskWindow?.classList.remove("open");
   spyWindow.classList.add("open");
   spyWindowBody.scrollTop = 0;
   desktopIntro.classList.add("hidden");
@@ -405,6 +412,7 @@ function openMosquitoProject() {
   tspWindow.classList.remove("open");
   portfolioWindow?.classList.remove("open");
   localWindow?.classList.remove("open");
+  deskWindow?.classList.remove("open");
   mosquitoWindow.classList.add("open");
   mosquitoWindowBody.scrollTop = 0;
   desktopIntro.classList.add("hidden");
@@ -438,6 +446,7 @@ function openTspProject() {
   tspLabWindow?.classList.remove("open");
   portfolioWindow?.classList.remove("open");
   localWindow?.classList.remove("open");
+  deskWindow?.classList.remove("open");
   tspWindow.classList.add("open");
   tspWindowBody.scrollTop = 0;
   desktopIntro.classList.add("hidden");
@@ -457,6 +466,7 @@ function openPortfolioProject() {
   tspWindow.classList.remove("open");
   tspLabWindow?.classList.remove("open");
   localWindow?.classList.remove("open");
+  deskWindow?.classList.remove("open");
   portfolioWindow.classList.add("open");
   portfolioWindowBody.scrollTop = 0;
   desktopIntro.classList.add("hidden");
@@ -495,6 +505,7 @@ function openLocalProject() {
   tspWindow.classList.remove("open");
   tspLabWindow?.classList.remove("open");
   portfolioWindow?.classList.remove("open");
+  deskWindow?.classList.remove("open");
   localWindow.classList.add("open");
   localWindowBody.scrollTop = 0;
   desktopIntro.classList.add("hidden");
@@ -517,6 +528,40 @@ document.querySelector(".close-local")?.addEventListener("click", () => {
 document.querySelector(".close-local-from-page")?.addEventListener("click", () => {
   localWindow.classList.remove("open");
   openPanel("engineering");
+});
+
+// The desktop apps share one window; each has its own case study.
+function openDeskProject(id) {
+  const study = document.querySelector(`#desk-case-${id}`);
+  if (!study) return;
+  document.querySelectorAll(".desk-case-study").forEach((item) => { item.hidden = item !== study; });
+  if (study.parentElement !== deskWindowBody) deskWindowBody.append(study);
+  document.querySelector("#desk-window-title").textContent = study.dataset.name;
+  document.querySelector("#desk-window-github").href = study.dataset.repo;
+  deskWindow.setAttribute("aria-label", `${study.dataset.name} project`);
+  document.querySelectorAll(".app-window.open").forEach((item) => {
+    if (item !== aiWindow) item.classList.remove("open");
+  });
+  deskWindow.classList.add("open");
+  deskWindowBody.scrollTop = 0;
+  desktopIntro.classList.add("hidden");
+}
+
+document.querySelectorAll(".desk-card").forEach((card) => {
+  card.addEventListener("click", () => openDeskProject(card.dataset.app));
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openDeskProject(card.dataset.app);
+    }
+  });
+});
+
+document.querySelectorAll(".close-desk, .close-desk-from-page").forEach((button) => {
+  button.addEventListener("click", () => {
+    deskWindow.classList.remove("open");
+    openPanel("engineering");
+  });
 });
 
 function loadTspLab() {
@@ -570,6 +615,7 @@ function openTspLab() {
   tspWindow.classList.remove("open");
   portfolioWindow?.classList.remove("open");
   localWindow?.classList.remove("open");
+  deskWindow?.classList.remove("open");
 
   tspLabWindow?.classList.add("open");
   desktopIntro.classList.add("hidden");
@@ -655,7 +701,7 @@ function answer(question) {
   }
   if (query.includes("project") || query.includes("engineering") || query.includes("work") || query.includes("build") || query.includes("imc")) {
     openPanel("engineering");
-    return "I've opened Engineering. It includes four open-ended Programming and Problem Solving projects, the Local messaging application, and an interactive guide to approximation algorithms for the Travelling Salesperson Problem.";
+    return "I've opened Engineering. It includes four open-ended Programming and Problem Solving projects, the Local messaging application, an interactive guide to approximation algorithms for the Travelling Salesperson Problem, and five small desktop apps.";
   }
   if (query.includes("market") || query.includes("econom") || query.includes("finance") || query.includes("trading") || query.includes("amsterdam")) {
     openPanel("about");
@@ -695,6 +741,11 @@ const SOLVY_EXTERNAL_LINKS = {
   github_organisms: "https://github.com/MihneaStefanDAVID/PPS_organisms",
   github_spy: "https://github.com/MihneaStefanDAVID/PPS_spy",
   github_tsp: "https://github.com/MihneaStefanDAVID/TSP_visualisation",
+  github_arc: "https://github.com/MihneaStefanDAVID/arc-planner",
+  github_snappdf: "https://github.com/MihneaStefanDAVID/snappdf",
+  github_pdf_notes: "https://github.com/MihneaStefanDAVID/pdf-notes-maker",
+  github_tablet_display: "https://github.com/MihneaStefanDAVID/tablet-display",
+  github_tablet: "https://github.com/MihneaStefanDAVID/tablet",
   linkedin: "https://www.linkedin.com/in/mihnea-stefan-david-950893268/",
   instagram: "https://www.instagram.com/david_mihnea/",
   tsp_lab: "https://lab.mihdavid.com",
@@ -744,6 +795,11 @@ const solvyActionRunners = {
       tsp: openTspProject,
       tsp_lab: openTspLab,
       portfolio: openPortfolioProject,
+      arc: () => openDeskProject("arc"),
+      snappdf: () => openDeskProject("snappdf"),
+      pdf_notes: () => openDeskProject("pdf-notes"),
+      tablet_display: () => openDeskProject("tablet-display"),
+      tablet: () => openDeskProject("tablet"),
     };
     projects[args.project]?.();
   },

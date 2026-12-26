@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260612-solvy2" />
-    <script src="teaching-library.js?v=20260612-solvy2" defer></script>
-    <script src="script.js?v=20260612-solvy2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261226-apps" />
+    <script src="teaching-library.js?v=20261226-apps" defer></script>
+    <script src="script.js?v=20261226-apps" defer></script>
   </head>
   <body>
     <header class="menu-bar">
@@ -363,7 +363,7 @@
                 <h2>Problems explored<br />by <em>building.</em></h2>
                 <p>A collection of algorithmic experiments, interactive tools and software projects. Each began with a different question: how should a system communicate, compete, visualize or make a difficult idea easier to understand?</p>
               </div>
-              <aside><b>07</b><small>SELECTED<br />PROJECTS</small></aside>
+              <aside><b>12</b><small>SELECTED<br />PROJECTS</small></aside>
             </header>
 
             <section class="standalone-projects">
@@ -1832,6 +1832,218 @@
               </footer>
             </section>
 
+            <section class="pps-projects desk-projects">
+              <div class="project-series-intro">
+                <small>08–12 / DESKTOP APPS</small>
+                <h3>Small tools,<br />daily use</h3>
+                <p>Five Mac apps I built for my own routine: planning, studying, handling PDFs and working with a tablet.</p>
+                <span>Personal software · open code</span>
+              </div>
+
+              <div class="pps-grid">
+                <article class="project-card desk-card" data-app="arc" role="button" tabindex="0" aria-label="Open Arc project">
+                  <div class="project-visual"><img src="assets/apps/arc.png" alt="" width="256" height="256" loading="lazy" /></div>
+                  <small>08 · LOCAL-FIRST PLANNER</small>
+                  <h3>Arc</h3>
+                  <p>A calendar, a page of notes for every day and one to-do list, stored on your own computer.</p>
+                  <footer><span>Planning</span><button>Open project ↗</button></footer>
+                </article>
+                <article class="project-card desk-card" data-app="snappdf" role="button" tabindex="0" aria-label="Open SnapPDF project">
+                  <div class="project-visual"><img src="assets/apps/snappdf.png" alt="" width="256" height="256" loading="lazy" /></div>
+                  <small>09 · IMAGE-ONLY PDFS</small>
+                  <h3>SnapPDF</h3>
+                  <p>Turns every page of a PDF into a picture: it looks the same, with no text to select or copy.</p>
+                  <footer><span>Documents</span><button>Open project ↗</button></footer>
+                </article>
+                <article class="project-card desk-card" data-app="pdf-notes" role="button" tabindex="0" aria-label="Open PDF Notes Maker project">
+                  <div class="project-visual"><img src="assets/apps/pdf-notes-maker.png" alt="" width="256" height="256" loading="lazy" /></div>
+                  <small>10 · SLIDES WITH NOTE SPACE</small>
+                  <h3>PDF Notes Maker</h3>
+                  <p>Turns lecture slides into pages with space for your own notes, as a PDF or a Word / Pages file.</p>
+                  <footer><span>Studying</span><button>Open project ↗</button></footer>
+                </article>
+                <article class="project-card desk-card" data-app="tablet-display" role="button" tabindex="0" aria-label="Open Tablet Display project">
+                  <div class="project-visual"><img src="assets/apps/tablet-display.png" alt="" width="256" height="256" loading="lazy" /></div>
+                  <small>11 · SECOND MONITOR</small>
+                  <h3>Tablet Display</h3>
+                  <p>Turns a tablet into a wireless second monitor for the Mac, switched on and off with one app.</p>
+                  <footer><span>Mac + tablet</span><button>Open project ↗</button></footer>
+                </article>
+                <article class="project-card desk-card" data-app="tablet" role="button" tabindex="0" aria-label="Open Tablet project">
+                  <div class="project-visual"><img src="assets/apps/tablet.png" alt="" width="256" height="256" loading="lazy" /></div>
+                  <small>12 · ANDROID ON THE MAC</small>
+                  <h3>Tablet</h3>
+                  <p>Shows and controls an Android tablet in a window on the Mac, with one double-click.</p>
+                  <footer><span>Mac + tablet</span><button>Open project ↗</button></footer>
+                </article>
+              </div>
+            </section>
+
+            <section class="desk-case-study" id="desk-case-arc" data-name="Arc" data-repo="https://github.com/MihneaStefanDAVID/arc-planner" hidden>
+              <header class="desk-hero">
+                <div>
+                  <small>08 / DESKTOP APP · 2026</small>
+                  <h3>Plan the day.<br /><em>Keep it yours.</em></h3>
+                  <p>Arc is a desktop planner that keeps three things in one place: a calendar, a page of notes for every day and a single to-do list. There is no account, no cloud and no sync.</p>
+                  <div class="desk-meta"><span>Tauri 2</span><span>Rust</span><span>React</span><span>TypeScript</span><span>SQLite</span></div>
+                  <a class="desk-link" href="https://github.com/MihneaStefanDAVID/arc-planner" target="_blank" rel="noopener">View code on GitHub ↗</a>
+                </div>
+                <img src="assets/apps/arc.png" alt="Arc app icon" width="256" height="256" loading="lazy" />
+              </header>
+              <section class="desk-section">
+                <div class="case-section-label"><span>01</span><small>HOW IT WORKS</small></div>
+                <div class="desk-grid">
+                  <article><b>01</b><h4>Calendar</h4><p>Drag to create, move or resize events in day, week and month views. Events can repeat every few days, weeks, months or years.</p></article>
+                  <article><b>02</b><h4>Day notes</h4><p>Click a date to open its page. Headings, lists, links and images save automatically.</p></article>
+                  <article><b>03</b><h4>To Do</h4><p>One list for everything: add, tick off, remove.</p></article>
+                </div>
+              </section>
+              <section class="desk-section desk-notes">
+                <div class="case-section-label"><span>02</span><small>GOOD TO KNOW</small></div>
+                <div class="desk-grid">
+                  <article><h4>Edit one or all</h4><p>A repeating event can be changed for one occurrence, for all future ones or for the whole series.</p></article>
+                  <article><h4>Clock changes handled</h4><p>A 09:00 event stays at 09:00 local time when daylight saving begins or ends.</p></article>
+                  <article><h4>Local by design</h4><p>Events, notes and to-dos live in a SQLite database on the computer.</p></article>
+                </div>
+              </section>
+              <footer class="desk-footer">
+                <div><small>SETUP</small><p>Requirements and build steps are in the repository's README.</p></div>
+                <button class="close-desk-from-page">Return to Engineering</button>
+              </footer>
+            </section>
+
+            <section class="desk-case-study" id="desk-case-snappdf" data-name="SnapPDF" data-repo="https://github.com/MihneaStefanDAVID/snappdf" hidden>
+              <header class="desk-hero">
+                <div>
+                  <small>09 / DESKTOP APP · 2026</small>
+                  <h3>Every page<br />becomes <em>a picture.</em></h3>
+                  <p>SnapPDF photographs each page of a PDF and builds a new one from the images, with the same page sizes. The result looks identical, but has no selectable text, links, form fields or original metadata.</p>
+                  <div class="desk-meta"><span>Python</span><span>PyMuPDF</span><span>Tkinter</span><span>macOS</span><span>Command line</span></div>
+                  <a class="desk-link" href="https://github.com/MihneaStefanDAVID/snappdf" target="_blank" rel="noopener">View code on GitHub ↗</a>
+                </div>
+                <img src="assets/apps/snappdf.png" alt="SnapPDF app icon" width="256" height="256" loading="lazy" />
+              </header>
+              <section class="desk-section">
+                <div class="case-section-label"><span>01</span><small>HOW IT WORKS</small></div>
+                <div class="desk-grid">
+                  <article><b>01</b><h4>Choose</h4><p>Add one or several PDFs, including password-protected ones if you know the password.</p></article>
+                  <article><b>02</b><h4>Trim</h4><p>Click page thumbnails to leave pages out, or type a range such as 1, 3-5.</p></article>
+                  <article><b>03</b><h4>Snap</h4><p>Pick the quality and format. The new PDF appears next to the original.</p></article>
+                </div>
+              </section>
+              <section class="desk-section desk-notes">
+                <div class="case-section-label"><span>02</span><small>GOOD TO KNOW</small></div>
+                <div class="desk-grid">
+                  <article><h4>Nothing is uploaded</h4><p>The whole conversion runs on the Mac.</p></article>
+                  <article><h4>Originals stay safe</h4><p>The app gives each result a new name instead of overwriting a file.</p></article>
+                  <article><h4>Not a redaction tool</h4><p>Anything visible on a page can still be read or recovered with text recognition.</p></article>
+                </div>
+              </section>
+              <footer class="desk-footer">
+                <div><small>SETUP</small><p>Requirements and build steps are in the repository's README.</p></div>
+                <button class="close-desk-from-page">Return to Engineering</button>
+              </footer>
+            </section>
+
+            <section class="desk-case-study" id="desk-case-pdf-notes" data-name="PDF Notes Maker" data-repo="https://github.com/MihneaStefanDAVID/pdf-notes-maker" hidden>
+              <header class="desk-hero">
+                <div>
+                  <small>10 / DESKTOP APP · 2026</small>
+                  <h3>Slides, with room<br />to <em>think.</em></h3>
+                  <p>Lecture slides rarely leave space to write. PDF Notes Maker takes a PDF, or a whole folder of them, and gives every slide its own empty notes area.</p>
+                  <div class="desk-meta"><span>Python</span><span>PyMuPDF</span><span>python-docx</span><span>Bash</span><span>macOS</span></div>
+                  <a class="desk-link" href="https://github.com/MihneaStefanDAVID/pdf-notes-maker" target="_blank" rel="noopener">View code on GitHub ↗</a>
+                </div>
+                <img src="assets/apps/pdf-notes-maker.png" alt="PDF Notes Maker app icon" width="256" height="256" loading="lazy" />
+              </header>
+              <section class="desk-section">
+                <div class="case-section-label"><span>01</span><small>HOW IT WORKS</small></div>
+                <div class="desk-grid">
+                  <article><b>01</b><h4>Pick a format</h4><p>PDF for printing or handwriting on a tablet, Word / Pages for typing.</p></article>
+                  <article><b>02</b><h4>Pick the slides</h4><p>Choose a single PDF or a folder of lectures.</p></article>
+                  <article><b>03</b><h4>Start writing</h4><p>The new document is saved next to the original, which is never changed.</p></article>
+                </div>
+              </section>
+              <section class="desk-section desk-notes">
+                <div class="case-section-label"><span>02</span><small>GOOD TO KNOW</small></div>
+                <div class="desk-grid">
+                  <article><h4>Sharp slides</h4><p>The PDF version keeps the original vector content, so text stays crisp at any zoom.</p></article>
+                  <article><h4>Two layouts</h4><p>Slide on the left with notes on the right, or slide on top with notes below.</p></article>
+                  <article><h4>Whole courses at once</h4><p>Folder mode converts every lecture and ends with a summary.</p></article>
+                </div>
+              </section>
+              <footer class="desk-footer">
+                <div><small>SETUP</small><p>Requirements and build steps are in the repository's README.</p></div>
+                <button class="close-desk-from-page">Return to Engineering</button>
+              </footer>
+            </section>
+
+            <section class="desk-case-study" id="desk-case-tablet-display" data-name="Tablet Display" data-repo="https://github.com/MihneaStefanDAVID/tablet-display" hidden>
+              <header class="desk-hero">
+                <div>
+                  <small>11 / DESKTOP APP · 2026</small>
+                  <h3>A tablet becomes<br />a <em>second screen.</em></h3>
+                  <p>Tablet Display gives the Mac an extra 1920 × 1200 screen and streams it to a tablet. Open the app to switch it on; open it again to switch it off.</p>
+                  <div class="desk-meta"><span>AppleScript</span><span>Sunshine</span><span>Moonlight</span><span>Virtual display</span><span>macOS</span></div>
+                  <a class="desk-link" href="https://github.com/MihneaStefanDAVID/tablet-display" target="_blank" rel="noopener">View code on GitHub ↗</a>
+                </div>
+                <img src="assets/apps/tablet-display.png" alt="Tablet Display app icon" width="256" height="256" loading="lazy" />
+              </header>
+              <section class="desk-section">
+                <div class="case-section-label"><span>01</span><small>HOW IT WORKS</small></div>
+                <div class="desk-grid">
+                  <article><b>01</b><h4>Create</h4><p>A helper program adds a virtual display to the Mac.</p></article>
+                  <article><b>02</b><h4>Stream</h4><p>Sunshine sends that display over the network.</p></article>
+                  <article><b>03</b><h4>Extend</h4><p>Moonlight shows it on the tablet, ready for windows to be dragged across.</p></article>
+                </div>
+              </section>
+              <section class="desk-section desk-notes">
+                <div class="case-section-label"><span>02</span><small>GOOD TO KNOW</small></div>
+                <div class="desk-grid">
+                  <article><h4>One switch</h4><p>The app detects whether the display is running and offers to stop it.</p></article>
+                  <article><h4>Built on open source</h4><p>Sunshine and Moonlight do the streaming; this app makes them a one-click routine.</p></article>
+                  <article><h4>Needs a helper</h4><p>The virtual-display helper is a separate program and is not part of the repository.</p></article>
+                </div>
+              </section>
+              <footer class="desk-footer">
+                <div><small>SETUP</small><p>Requirements and build steps are in the repository's README.</p></div>
+                <button class="close-desk-from-page">Return to Engineering</button>
+              </footer>
+            </section>
+
+            <section class="desk-case-study" id="desk-case-tablet" data-name="Tablet" data-repo="https://github.com/MihneaStefanDAVID/tablet" hidden>
+              <header class="desk-hero">
+                <div>
+                  <small>12 / DESKTOP APP · 2026</small>
+                  <h3>The tablet,<br />in a <em>Mac window.</em></h3>
+                  <p>Tablet does the reverse of Tablet Display: it brings the tablet's own screen to the Mac, where it can be used with the Mac's mouse and keyboard.</p>
+                  <div class="desk-meta"><span>AppleScript</span><span>scrcpy</span><span>adb</span><span>Android</span><span>macOS</span></div>
+                  <a class="desk-link" href="https://github.com/MihneaStefanDAVID/tablet" target="_blank" rel="noopener">View code on GitHub ↗</a>
+                </div>
+                <img src="assets/apps/tablet.png" alt="Tablet app icon" width="256" height="256" loading="lazy" />
+              </header>
+              <section class="desk-section">
+                <div class="case-section-label"><span>01</span><small>HOW IT WORKS</small></div>
+                <div class="desk-grid">
+                  <article><b>01</b><h4>Plug in</h4><p>Connect the tablet over USB with USB debugging allowed.</p></article>
+                  <article><b>02</b><h4>Check</h4><p>The app looks for the device and explains what to do if it finds none.</p></article>
+                  <article><b>03</b><h4>Control</h4><p>scrcpy opens the tablet's screen in a window and keeps the tablet awake.</p></article>
+                </div>
+              </section>
+              <section class="desk-section desk-notes">
+                <div class="case-section-label"><span>02</span><small>GOOD TO KNOW</small></div>
+                <div class="desk-grid">
+                  <article><h4>No Terminal</h4><p>A command-line routine becomes a normal app with an icon.</p></article>
+                  <article><h4>Built on scrcpy</h4><p>The open-source scrcpy project does the mirroring; this is a small launcher around it.</p></article>
+                  <article><h4>Clear errors</h4><p>Missing devices and failed launches show a readable message.</p></article>
+                </div>
+              </section>
+              <footer class="desk-footer">
+                <div><small>SETUP</small><p>Requirements and build steps are in the repository's README.</p></div>
+                <button class="close-desk-from-page">Return to Engineering</button>
+              </footer>
+            </section>
+
             <footer class="engineering-note">
               <span>WORK IN PROGRESS</span>
               <p>Detailed case studies, technical decisions and visual demos will be added as the projects are documented.</p>
@@ -2073,6 +2285,15 @@
           <span class="local-window-status"><i></i> ANDROID · V0.1.0</span>
         </div>
         <div class="project-window-body" id="local-window-body"></div>
+      </section>
+
+      <section class="app-window project-window desk-window" id="desk-window" aria-label="Desktop app project">
+        <div class="window-titlebar">
+          <div class="traffic"><button class="close-desk" aria-label="Close desktop app project"></button><span></span><span></span></div>
+          <div class="window-title"><span>Mihnea</span><b>/</b><span>Engineering</span><b>/</b><strong id="desk-window-title">Desktop App</strong></div>
+          <a class="project-github" id="desk-window-github" href="https://github.com/MihneaStefanDAVID" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="project-window-body" id="desk-window-body"></div>
       </section>
 
       <section class="app-window tsp-lab-window" id="tsp-lab-window" aria-label="TSP interactive laboratory">
