@@ -7,7 +7,177 @@ window.TEACHING_LIBRARY = {
       "name": "AnD",
       "label": "Algorithms and Data Structures",
       "description": "Teaching Assistant · ETH Zürich",
-      "children": []
+      "children": [
+        {
+          "type": "folder",
+          "name": "Week2",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W2.pdf",
+              "extension": "pdf",
+              "size": "15.0 MB",
+              "url": "teaching-materials/AnD/Week2/AnD-W2.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week3",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W3.pdf",
+              "extension": "pdf",
+              "size": "5.9 MB",
+              "url": "teaching-materials/AnD/Week3/AnD-W3.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week4",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W4.pdf",
+              "extension": "pdf",
+              "size": "5.2 MB",
+              "url": "teaching-materials/AnD/Week4/AnD-W4.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week5",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W5.pdf",
+              "extension": "pdf",
+              "size": "5.1 MB",
+              "url": "teaching-materials/AnD/Week5/AnD-W5.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week6",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W6.pdf",
+              "extension": "pdf",
+              "size": "5.8 MB",
+              "url": "teaching-materials/AnD/Week6/AnD-W6.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week7",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W7.pdf",
+              "extension": "pdf",
+              "size": "11.4 MB",
+              "url": "teaching-materials/AnD/Week7/AnD-W7.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week8",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W8.pdf",
+              "extension": "pdf",
+              "size": "10.1 MB",
+              "url": "teaching-materials/AnD/Week8/AnD-W8.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week9",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W9.pdf",
+              "extension": "pdf",
+              "size": "6.2 MB",
+              "url": "teaching-materials/AnD/Week9/AnD-W9.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week10",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W10.pdf",
+              "extension": "pdf",
+              "size": "8.2 MB",
+              "url": "teaching-materials/AnD/Week10/AnD-W10.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week11",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W11.pdf",
+              "extension": "pdf",
+              "size": "6.1 MB",
+              "url": "teaching-materials/AnD/Week11/AnD-W11.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week12",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W12.pdf",
+              "extension": "pdf",
+              "size": "7.9 MB",
+              "url": "teaching-materials/AnD/Week12/AnD-W12.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week13",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W13.pdf",
+              "extension": "pdf",
+              "size": "7.0 MB",
+              "url": "teaching-materials/AnD/Week13/AnD-W13.pdf"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Week14",
+          "children": [
+            {
+              "type": "file",
+              "name": "AnD-W14.pdf",
+              "extension": "pdf",
+              "size": "3.6 MB",
+              "url": "teaching-materials/AnD/Week14/AnD-W14.pdf"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "folder",
@@ -540,21 +710,21 @@ window.TEACHING_LIBRARY = {
           "type": "file",
           "name": "part1.pdf",
           "extension": "pdf",
-          "size": "44.3 MB",
+          "size": "11.1 MB",
           "url": "teaching-materials/PVK/part1.pdf"
         },
         {
           "type": "file",
           "name": "part2.pdf",
           "extension": "pdf",
-          "size": "28.0 MB",
+          "size": "4.6 MB",
           "url": "teaching-materials/PVK/part2.pdf"
         },
         {
           "type": "file",
           "name": "part3.pdf",
           "extension": "pdf",
-          "size": "28.2 MB",
+          "size": "5.1 MB",
           "url": "teaching-materials/PVK/part3.pdf"
         },
         {

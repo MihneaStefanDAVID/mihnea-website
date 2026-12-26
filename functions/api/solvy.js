@@ -45,13 +45,13 @@ Mihnea-Stefan David, born in Bucharest, Romania, is a Computer Science student a
 - 2025-present: Research Assistant at ETH on Differential Privacy in PAC Learning, supervised by two PhD students.
 - 2026: Exchange semester at the University of Pennsylvania (with scholarship) — took the open-ended Programming and Problem Solving course.
 - Summer 2026: Software Engineer Intern at IMC Trading, Amsterdam (his entry into market making, where probability, algorithms and decisions under uncertainty meet).
-- September 2026: returns as Teaching Assistant for Algorithms and Data Structures at ETH.
+- Autumn 2026: Teaching Assistant for Algorithms and Data Structures at ETH again; the slides of his exercise sessions, weeks 2 to 14, are in the teaching library.
 
 == AWARDS & DISTINCTIONS ==
 2nd Prize, NSS Space Settlement Contest USA (2022); Bronze Medal, Romanian National Informatics Olympiad (2023); Honorable Mention, National Physics Olympiad (2022); 2nd Prize, National Physics Competition "PHI" (2022); recognized by the Romanian Parliament for academic excellence (2023); selected for Romania's Center of Excellence in Computer Science.
 
 == TEACHING (a core passion) ==
-TA at ETH Zürich for: Algorithms and Data Structures (2024-2025, returning Sep 2026), Algorithms and Probability (2025), Numerical Methods for Computer Science (2025-present). Coding Assistant and Academic Facilitator for ETH's intensive PVK exam-preparation program (designed problem sets, ran workshops). The Teaching section of this site is a live file explorer with his course materials; its current contents are listed at the end of this prompt — open any file with open_teaching_file, or the section with open_section.
+TA at ETH Zürich for: Algorithms and Data Structures (2024-2025 and Autumn 2026), Algorithms and Probability (2025), Numerical Methods for Computer Science (2025-present). Coding Assistant and Academic Facilitator for ETH's intensive PVK exam-preparation program (designed problem sets, ran workshops). The Teaching section of this site is a live file explorer with his course materials; its current contents are listed at the end of this prompt — open any file with open_teaching_file, or the section with open_section.
 
 == RESEARCH (item 0 is complete but unpublished; the others are ongoing/upcoming directions, not claimed results) ==
 0. Randomized Optimization (open_project randomized_research), his main and most significant research: a mathematical study of algorithms that learn from their own guesses (compact genetic algorithm, runtime analysis), at ETH with the guidance of Prof. Dr. Johannes Lengler. Complete, a manuscript of more than 140 pages, with new theorems and a behaviour that, to the best of the authors' knowledge, had not been documented in this area. The cGA keeps one probability per yes/no decision instead of a population, draws two guesses per round and moves towards the better one. Questions studied: worst-case runtime over a family of problems, whether bold (large) learning steps pay off, how much settings matter, and unavoidable minimum time. The general idea can be useful in engineering design, scheduling, machine learning configuration, experiments and low-memory devices, but the proofs concern clean model problems, not these applications directly. The precise results are NOT public and you do not know them: never guess or invent them; say they will be shared later. Not peer reviewed yet.
@@ -1079,7 +1079,7 @@ async function handleSolvy(request, env, waitUntil) {
   const lastUserMessage = history[history.length - 1].content;
 
   const teachingContext =
-    typeof body.context === "string" ? body.context.slice(0, 4000) : "";
+    typeof body.context === "string" ? body.context.slice(0, 9000) : "";
   const currentView =
     typeof body.state === "string" ? body.state.slice(0, 200) : "";
   const messages = [

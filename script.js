@@ -201,7 +201,7 @@ function renderTeaching(path = teachingPath) {
     const title = document.createElement("strong");
     title.textContent = item.label || item.name;
     const detail = document.createElement("small");
-    detail.textContent = item.description || (item.type === "folder" ? `${item.children?.length || 0} items` : item.size);
+    detail.textContent = item.description || (item.type === "folder" ? `${item.children?.length || 0} ${item.children?.length === 1 ? "item" : "items"}` : item.size);
     copy.append(title, detail);
     entry.append(icon, copy);
 
@@ -916,7 +916,7 @@ function teachingLibrarySummary() {
   const lines = [];
   const walk = (node, path) => {
     (node.children || []).forEach((item) => {
-      if (lines.length >= 80) return;
+      if (lines.length >= 160) return;
       if (item.type === "folder") {
         lines.push(`[folder] ${path}${item.name}/${item.description ? " — " + item.description : ""}`);
         walk(item, `${path}${item.name}/`);
@@ -926,8 +926,8 @@ function teachingLibrarySummary() {
     });
   };
   walk(library, "");
-  if (!lines.length) return "The teaching library is currently empty (materials in preparation for Autumn 2026).";
-  return lines.join("\n").slice(0, 3800);
+  if (!lines.length) return "The teaching library is currently empty.";
+  return lines.join("\n").slice(0, 9000);
 }
 
 function currentViewLabel() {
