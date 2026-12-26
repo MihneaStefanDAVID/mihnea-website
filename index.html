@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261226-apps" />
-    <script src="teaching-library.js?v=20261226-apps" defer></script>
-    <script src="script.js?v=20261226-apps" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261226-apps2" />
+    <script src="teaching-library.js?v=20261226-apps2" defer></script>
+    <script src="script.js?v=20261226-apps2" defer></script>
   </head>
   <body>
     <header class="menu-bar">
@@ -1890,24 +1890,59 @@
                 </div>
                 <img src="assets/apps/arc.png" alt="Arc app icon" width="256" height="256" loading="lazy" />
               </header>
+              <section class="desk-section desk-idea">
+                <div class="case-section-label"><span>01</span><small>THE IDEA</small></div>
+                <div><h4>Three habits, one window.</h4><p>A day usually ends up spread over several apps: appointments in one, notes in another, small tasks in a third. Arc puts them side by side. The calendar is the home screen, every date opens into a page for writing, and the to-do list stays deliberately plain: no projects, no priorities, no due dates.</p></div>
+                <blockquote>The calendar holds the time. The notes hold the thinking.</blockquote>
+              </section>
+              <section class="desk-section desk-view">
+                <div class="case-section-label"><span>02</span><small>IN PICTURES</small></div>
+                <div>
+                  <div class="desk-mock mock-arc" aria-hidden="true">
+                  <div class="mk-window mk-arc"><div class="mk-bar"><i></i><i></i><i></i><b>Arc</b></div>
+                    <div class="mk-week"><div><small>MON<em>14</em></small><p style="--t:8%;--h:24%;--c:#cfe3f7">Lecture</p><p style="--t:52%;--h:18%;--c:#dcefcf">Gym</p></div><div><small>TUE<em>15</em></small><p style="--t:30%;--h:30%;--c:#f6e3c3">Project</p></div><div><small>WED<em>16</em></small><p style="--t:8%;--h:24%;--c:#cfe3f7">Lecture</p></div><div><small>THU<em>17</em></small><p style="--t:42%;--h:20%;--c:#e6d9f3">Call</p></div><div><small>FRI<em>18</em></small><p style="--t:16%;--h:40%;--c:#f6e3c3">Project</p></div></div></div>
+                  <div class="mk-side"><div class="mk-card"><small>WED 16 · NOTES</small><strong>Ideas from class</strong><span class="mk-lines"><i></i><i></i><i></i></span></div><div class="mk-card"><small>TO DO</small><p class="done">Book train</p><p>Send draft</p><p>Buy milk</p></div></div>
+                  </div>
+                  <p class="desk-caption">A simplified view of Arc: the week, the notes behind a day and the single to-do list.</p>
+                </div>
+              </section>
               <section class="desk-section">
-                <div class="case-section-label"><span>01</span><small>HOW IT WORKS</small></div>
+                <div class="case-section-label"><span>03</span><small>HOW IT WORKS</small></div>
                 <div class="desk-grid">
                   <article><b>01</b><h4>Calendar</h4><p>Drag to create, move or resize events in day, week and month views. Events can repeat every few days, weeks, months or years.</p></article>
                   <article><b>02</b><h4>Day notes</h4><p>Click a date to open its page. Headings, lists, links and images save automatically.</p></article>
                   <article><b>03</b><h4>To Do</h4><p>One list for everything: add, tick off, remove.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-hood">
+                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div>
+                  <h4>About 4,000 lines, mostly TypeScript.</h4>
+                  <div class="desk-decisions">
+                    <article><h5>Repeating events are rules, not copies</h5><p>A weekly event is stored once, with a standard RFC 5545 rule. Its occurrences are calculated only for the dates on screen.</p></article>
+                    <article><h5>Exceptions live separately</h5><p>Moving one occurrence saves an override and leaves the series untouched. Changing “this and future” ends the old series and starts a new one.</p></article>
+                    <article><h5>Images outside the database</h5><p>Large pasted images were not saved reliably inside the note text. They are now stored as files, and the note only points to them.</p></article>
+                    <article><h5>A small native shell</h5><p>Tauri uses the system's own web view instead of bundling a browser. The installed app is about 6 MB.</p></article>
+                  </div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>02</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>Edit one or all</h4><p>A repeating event can be changed for one occurrence, for all future ones or for the whole series.</p></article>
                   <article><h4>Clock changes handled</h4><p>A 09:00 event stays at 09:00 local time when daylight saving begins or ends.</p></article>
                   <article><h4>Local by design</h4><p>Events, notes and to-dos live in a SQLite database on the computer.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-setup">
+                <div class="case-section-label"><span>06</span><small>TRY IT</small></div>
+                <div><p>Needs Node.js, Rust and the Tauri prerequisites.</p><pre tabindex="0"><code>git clone https://github.com/MihneaStefanDAVID/arc-planner.git
+cd arc-planner
+npm install
+npm run tauri build</code></pre></div>
+              </section>
               <footer class="desk-footer">
-                <div><small>SETUP</small><p>Requirements and build steps are in the repository's README.</p></div>
+                <div><small>FULL GUIDE</small><p>The complete requirements are in the repository's README.</p></div>
                 <button class="close-desk-from-page">Return to Engineering</button>
               </footer>
             </section>
@@ -1923,24 +1958,57 @@
                 </div>
                 <img src="assets/apps/snappdf.png" alt="SnapPDF app icon" width="256" height="256" loading="lazy" />
               </header>
+              <section class="desk-section desk-idea">
+                <div class="case-section-label"><span>01</span><small>THE IDEA</small></div>
+                <div><h4>Share the look, not the text.</h4><p>A normal PDF carries more than what is on the page: selectable text, links, form fields, the author's name. Sometimes only the appearance should travel. SnapPDF keeps exactly what the eye sees and leaves the rest behind.</p></div>
+                <blockquote>If you can't see it on the page, it isn't in the new file.</blockquote>
+              </section>
+              <section class="desk-section desk-view">
+                <div class="case-section-label"><span>02</span><small>IN PICTURES</small></div>
+                <div>
+                  <div class="desk-mock mock-snappdf" aria-hidden="true">
+                  <figure><div class="mk-page mk-select"><strong>Report</strong><span class="mk-lines"><i></i><i></i><i></i><i></i><i></i></span></div><figcaption>BEFORE<br />Text can be selected</figcaption></figure><b class="mk-arrow">→</b><figure><div class="mk-page mk-photo"><strong>Report</strong><span class="mk-lines"><i></i><i></i><i></i><i></i><i></i></span></div><figcaption>AFTER<br />One image per page</figcaption></figure>
+                  </div>
+                  <p class="desk-caption">Same page, same size. On the right, the words are only pixels.</p>
+                </div>
+              </section>
               <section class="desk-section">
-                <div class="case-section-label"><span>01</span><small>HOW IT WORKS</small></div>
+                <div class="case-section-label"><span>03</span><small>HOW IT WORKS</small></div>
                 <div class="desk-grid">
                   <article><b>01</b><h4>Choose</h4><p>Add one or several PDFs, including password-protected ones if you know the password.</p></article>
                   <article><b>02</b><h4>Trim</h4><p>Click page thumbnails to leave pages out, or type a range such as 1, 3-5.</p></article>
                   <article><b>03</b><h4>Snap</h4><p>Pick the quality and format. The new PDF appears next to the original.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-hood">
+                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div>
+                  <h4>One Python file, two ways to use it.</h4>
+                  <div class="desk-decisions">
+                    <article><h5>A fresh document every time</h5><p>Pages are rendered into a new, empty PDF instead of being edited in place, so old fonts, links and metadata are never carried over.</p></article>
+                    <article><h5>Memory stays under control</h5><p>Pages are processed one at a time and each full-size image is released before the next, which matters for long files at 300 dpi.</p></article>
+                    <article><h5>The window stays responsive</h5><p>Conversion runs in the background, and page thumbnails are drawn a few at a time.</p></article>
+                    <article><h5>App and command line</h5><p>The same conversion code serves both the window and a terminal command, with quality from 72 to 600 dpi.</p></article>
+                  </div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>02</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>Nothing is uploaded</h4><p>The whole conversion runs on the Mac.</p></article>
                   <article><h4>Originals stay safe</h4><p>The app gives each result a new name instead of overwriting a file.</p></article>
                   <article><h4>Not a redaction tool</h4><p>Anything visible on a page can still be read or recovered with text recognition.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-setup">
+                <div class="case-section-label"><span>06</span><small>TRY IT</small></div>
+                <div><p>Needs an Apple Silicon Mac and Python 3.11 from python.org.</p><pre tabindex="0"><code>git clone https://github.com/MihneaStefanDAVID/snappdf.git
+cd snappdf
+/Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -m pip install -r requirements.txt
+./build.sh &amp;&amp; open dist/SnapPDF.app</code></pre></div>
+              </section>
               <footer class="desk-footer">
-                <div><small>SETUP</small><p>Requirements and build steps are in the repository's README.</p></div>
+                <div><small>FULL GUIDE</small><p>The complete requirements are in the repository's README.</p></div>
                 <button class="close-desk-from-page">Return to Engineering</button>
               </footer>
             </section>
@@ -1956,24 +2024,57 @@
                 </div>
                 <img src="assets/apps/pdf-notes-maker.png" alt="PDF Notes Maker app icon" width="256" height="256" loading="lazy" />
               </header>
+              <section class="desk-section desk-idea">
+                <div class="case-section-label"><span>01</span><small>THE IDEA</small></div>
+                <div><h4>Notes belong next to the slide.</h4><p>Notes kept in a separate notebook lose their context, and slides printed on their own leave no room to write. This app joins the two: each slide gets its own page, with a clear area for whatever was said but not written.</p></div>
+                <blockquote>One slide, one page, one place for the explanation.</blockquote>
+              </section>
+              <section class="desk-section desk-view">
+                <div class="case-section-label"><span>02</span><small>IN PICTURES</small></div>
+                <div>
+                  <div class="desk-mock mock-pdf-notes" aria-hidden="true">
+                  <figure><div class="mk-sheet wide"><div class="mk-slide"><strong>Lecture 1</strong><span class="mk-lines"><i></i><i></i><i></i></span></div><div class="mk-notes"><small>Notes / Observations</small></div></div><figcaption>PDF<br />Slide left, notes right</figcaption></figure><figure><div class="mk-sheet tall"><div class="mk-slide"><strong>Lecture 1</strong><span class="mk-lines"><i></i><i></i><i></i></span></div><div class="mk-notes"><small>Notes / Observations</small><u></u></div></div><figcaption>WORD / PAGES<br />Slide on top, type below</figcaption></figure>
+                  </div>
+                  <p class="desk-caption">The same slide in both formats: one for the pen, one for the keyboard.</p>
+                </div>
+              </section>
               <section class="desk-section">
-                <div class="case-section-label"><span>01</span><small>HOW IT WORKS</small></div>
+                <div class="case-section-label"><span>03</span><small>HOW IT WORKS</small></div>
                 <div class="desk-grid">
                   <article><b>01</b><h4>Pick a format</h4><p>PDF for printing or handwriting on a tablet, Word / Pages for typing.</p></article>
                   <article><b>02</b><h4>Pick the slides</h4><p>Choose a single PDF or a folder of lectures.</p></article>
                   <article><b>03</b><h4>Start writing</h4><p>The new document is saved next to the original, which is never changed.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-hood">
+                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div>
+                  <h4>Two converters behind one app.</h4>
+                  <div class="desk-decisions">
+                    <article><h5>Slides stay vector</h5><p>For the PDF version, the original page is embedded rather than photographed. Text and diagrams stay sharp when zoomed or printed.</p></article>
+                    <article><h5>Word needs a different route</h5><p>Word and Pages files can't hold a PDF page in the same way, so the slide is rendered as a high-resolution image.</p></article>
+                    <article><h5>Space is calculated</h5><p>The Word version measures the slide and fills the remaining height with blank lines, leaving a margin so that notes don't spill onto a second page.</p></article>
+                    <article><h5>One bad file doesn't stop the rest</h5><p>In folder mode, a PDF that fails is listed in the final summary while the others continue.</p></article>
+                  </div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>02</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>Sharp slides</h4><p>The PDF version keeps the original vector content, so text stays crisp at any zoom.</p></article>
                   <article><h4>Two layouts</h4><p>Slide on the left with notes on the right, or slide on top with notes below.</p></article>
                   <article><h4>Whole courses at once</h4><p>Folder mode converts every lecture and ends with a summary.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-setup">
+                <div class="case-section-label"><span>06</span><small>TRY IT</small></div>
+                <div><p>Needs an Apple Silicon Mac and Python 3.11 from python.org.</p><pre tabindex="0"><code>git clone https://github.com/MihneaStefanDAVID/pdf-notes-maker.git
+cd pdf-notes-maker
+/Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -m pip install -r requirements.txt
+./build.sh &amp;&amp; open "dist/PDF Notes Maker.app"</code></pre></div>
+              </section>
               <footer class="desk-footer">
-                <div><small>SETUP</small><p>Requirements and build steps are in the repository's README.</p></div>
+                <div><small>FULL GUIDE</small><p>The complete requirements are in the repository's README.</p></div>
                 <button class="close-desk-from-page">Return to Engineering</button>
               </footer>
             </section>
@@ -1989,24 +2090,57 @@
                 </div>
                 <img src="assets/apps/tablet-display.png" alt="Tablet Display app icon" width="256" height="256" loading="lazy" />
               </header>
+              <section class="desk-section desk-idea">
+                <div class="case-section-label"><span>01</span><small>THE IDEA</small></div>
+                <div><h4>A second monitor that is already in the bag.</h4><p>A laptop screen fills up quickly, and a tablet often lies unused beside it. Tablet Display joins them. The Mac treats the tablet as a real extra screen, so a document can sit on one side while the work happens on the other.</p></div>
+                <blockquote>Not a copy of the Mac's screen: more of it.</blockquote>
+              </section>
+              <section class="desk-section desk-view">
+                <div class="case-section-label"><span>02</span><small>IN PICTURES</small></div>
+                <div>
+                  <div class="desk-mock mock-tablet-display" aria-hidden="true">
+                  <figure><div class="mk-mac"><span class="mk-mini"><i></i></span></div><figcaption>MAC<br />Main display</figcaption></figure><div class="mk-pipe"><span>Virtual display</span><i>↓</i><span>Sunshine</span><i>↓</i><span>Moonlight</span></div><figure><div class="mk-tab"><span class="mk-mini"><i></i></span></div><figcaption>TABLET<br />Extra 1920 × 1200 screen</figcaption></figure>
+                  </div>
+                  <p class="desk-caption">The Mac draws onto a display that doesn't physically exist; the tablet is where it becomes visible.</p>
+                </div>
+              </section>
               <section class="desk-section">
-                <div class="case-section-label"><span>01</span><small>HOW IT WORKS</small></div>
+                <div class="case-section-label"><span>03</span><small>HOW IT WORKS</small></div>
                 <div class="desk-grid">
                   <article><b>01</b><h4>Create</h4><p>A helper program adds a virtual display to the Mac.</p></article>
                   <article><b>02</b><h4>Stream</h4><p>Sunshine sends that display over the network.</p></article>
                   <article><b>03</b><h4>Extend</h4><p>Moonlight shows it on the tablet, ready for windows to be dragged across.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-hood">
+                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div>
+                  <h4>A small switch over a longer chain.</h4>
+                  <div class="desk-decisions">
+                    <article><h5>One icon, two states</h5><p>On opening, the app checks whether the display is already running. If not, it starts it; if so, it offers to stop it.</p></article>
+                    <article><h5>Why it opens Terminal</h5><p>macOS grants screen recording app by app. Starting the helper through Terminal lets it use permissions that Terminal already has.</p></article>
+                    <article><h5>A clean shutdown</h5><p>Stopping sends the helper an interrupt signal, so it can close the stream and remove the virtual screen itself.</p></article>
+                    <article><h5>Standing on open source</h5><p>Sunshine sends the picture and Moonlight receives it. The app contributes the routine around them.</p></article>
+                  </div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>02</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>One switch</h4><p>The app detects whether the display is running and offers to stop it.</p></article>
                   <article><h4>Built on open source</h4><p>Sunshine and Moonlight do the streaming; this app makes them a one-click routine.</p></article>
                   <article><h4>Needs a helper</h4><p>The virtual-display helper is a separate program and is not part of the repository.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-setup">
+                <div class="case-section-label"><span>06</span><small>TRY IT</small></div>
+                <div><p>Also needs Sunshine and the sunshine-vd helper on the Mac, and Moonlight on the tablet.</p><pre tabindex="0"><code>git clone https://github.com/MihneaStefanDAVID/tablet-display.git
+cd tablet-display
+./build.sh
+open "dist/Tablet Display.app"</code></pre></div>
+              </section>
               <footer class="desk-footer">
-                <div><small>SETUP</small><p>Requirements and build steps are in the repository's README.</p></div>
+                <div><small>FULL GUIDE</small><p>The complete requirements are in the repository's README.</p></div>
                 <button class="close-desk-from-page">Return to Engineering</button>
               </footer>
             </section>
@@ -2022,24 +2156,58 @@
                 </div>
                 <img src="assets/apps/tablet.png" alt="Tablet app icon" width="256" height="256" loading="lazy" />
               </header>
+              <section class="desk-section desk-idea">
+                <div class="case-section-label"><span>01</span><small>THE IDEA</small></div>
+                <div><h4>One keyboard for both devices.</h4><p>Typing a long message, moving through an app or showing something from the tablet is easier from the computer already in front of you. scrcpy makes that possible from the command line. Tablet turns it into something you open like any other app.</p></div>
+                <blockquote>The best interface for a command is sometimes a double-click.</blockquote>
+              </section>
+              <section class="desk-section desk-view">
+                <div class="case-section-label"><span>02</span><small>IN PICTURES</small></div>
+                <div>
+                  <div class="desk-mock mock-tablet" aria-hidden="true">
+                  <figure><div class="mk-tab"><span class="mk-apps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><figcaption>TABLET<br />Connected over USB</figcaption></figure><b class="mk-arrow">→</b><figure><div class="mk-mac"><div class="mk-mirror"><span class="mk-apps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><figcaption>MAC<br />Same screen, in a window</figcaption></figure>
+                  </div>
+                  <p class="desk-caption">The tablet keeps running its own apps; the Mac shows and controls them.</p>
+                </div>
+              </section>
               <section class="desk-section">
-                <div class="case-section-label"><span>01</span><small>HOW IT WORKS</small></div>
+                <div class="case-section-label"><span>03</span><small>HOW IT WORKS</small></div>
                 <div class="desk-grid">
                   <article><b>01</b><h4>Plug in</h4><p>Connect the tablet over USB with USB debugging allowed.</p></article>
                   <article><b>02</b><h4>Check</h4><p>The app looks for the device and explains what to do if it finds none.</p></article>
                   <article><b>03</b><h4>Control</h4><p>scrcpy opens the tablet's screen in a window and keeps the tablet awake.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-hood">
+                <div class="case-section-label"><span>04</span><small>UNDER THE HOOD</small></div>
+                <div>
+                  <h4>A short script that handles the awkward parts.</h4>
+                  <div class="desk-decisions">
+                    <article><h5>Check before launch</h5><p>It counts the connected, authorised devices through adb first, so a missing cable gives an explanation instead of silence.</p></article>
+                    <article><h5>Finding the tools</h5><p>Apps opened from the Finder don't see the Terminal's paths. The script adds the Homebrew folders itself.</p></article>
+                    <article><h5>It steps aside</h5><p>scrcpy starts in the background and the launcher finishes, leaving only the tablet's window.</p></article>
+                    <article><h5>A trace when something fails</h5><p>scrcpy's output goes to a log file, which shows what happened if no window appears.</p></article>
+                  </div>
+                </div>
+              </section>
               <section class="desk-section desk-notes">
-                <div class="case-section-label"><span>02</span><small>GOOD TO KNOW</small></div>
+                <div class="case-section-label"><span>05</span><small>GOOD TO KNOW</small></div>
                 <div class="desk-grid">
                   <article><h4>No Terminal</h4><p>A command-line routine becomes a normal app with an icon.</p></article>
                   <article><h4>Built on scrcpy</h4><p>The open-source scrcpy project does the mirroring; this is a small launcher around it.</p></article>
                   <article><h4>Clear errors</h4><p>Missing devices and failed launches show a readable message.</p></article>
                 </div>
               </section>
+              <section class="desk-section desk-setup">
+                <div class="case-section-label"><span>06</span><small>TRY IT</small></div>
+                <div><p>Needs Homebrew, and USB debugging enabled on the tablet.</p><pre tabindex="0"><code>brew install scrcpy
+brew install --cask android-platform-tools
+git clone https://github.com/MihneaStefanDAVID/tablet.git
+cd tablet
+./build.sh &amp;&amp; open dist/Tablet.app</code></pre></div>
+              </section>
               <footer class="desk-footer">
-                <div><small>SETUP</small><p>Requirements and build steps are in the repository's README.</p></div>
+                <div><small>FULL GUIDE</small><p>The complete requirements are in the repository's README.</p></div>
                 <button class="close-desk-from-page">Return to Engineering</button>
               </footer>
             </section>
